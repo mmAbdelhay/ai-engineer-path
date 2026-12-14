@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineer Path</title>
+<meta name="author" content="Muhammad Abdelhay">
+<meta name="claude:search" content="An interactive, animated course of over forty lessons for becoming an LLM application engineer, from easy foundations through medium and advanced levels to a capstone, with book chapter pointers for each lesson. Each lesson is an animated diagram you step through, with a key idea per step and a check question at the end. Warm paper-toned layout with a course menu, search and progress tracking, like a step-by-step system design course for AI engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#1a1815);--card:light-dark(#fbf6ee,#24211d);--ink:light-dark(#29251f,#efe6da);--mute:light-dark(#786d60,#a5998a);--line:light-dark(#e1d4c2,#39342d);--base:light-dark(#dccdb9,#100e0c);--pri:light-dark(#cfe4b0,#3d5a2b);--pri2:light-dark(#9cc472,#5f8a42);--e:#5f9a52;--m:#4b82c4;--a:#8a6cc6;--c:#df6d35;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--mono);line-height:1.1;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+code{font-family:var(--mono);font-size:.88em;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-family:var(--mono);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.p{background:var(--pri);border-color:var(--pri2)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2.5px solid var(--m);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(16px,2vw);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+.ib{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--mono);font-weight:800;font-size:17px;white-space:nowrap}
+.logo svg{flex:none}
+.srch{margin-left:auto;display:flex;align-items:center;gap:10px;height:44px;padding:0 10px 0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font-size:14px;width:min(320px,40vw)}
+.srch span{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+kbd{font-family:var(--mono);font-size:12px;border:1.5px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--bg);color:var(--mute)}
+.pp{font-family:var(--mono);font-size:13px;font-weight:700;padding:0 12px;height:44px;display:flex;align-items:center;border-radius:12px;background:var(--pri);border:1.5px solid var(--pri2);white-space:nowrap}
+.by{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:700;white-space:nowrap}
+.by small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1}
+@media(max-width:900px){.by span{display:none}.by{width:44px;justify-content:center;padding:0}}
+@media(max-width:560px){.logo b{display:none}.srch{width:auto;flex:1}.srch kbd{display:none}}
+</style>
+<header class="top">
+  <button class="ib" id="menu" aria-label="Open the course menu"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="logo" href="#home" aria-label="AI Engineer Path home"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="3" y="11" width="24" height="14" rx="4" fill="#3d3a33"/><rect x="3" y="7" width="24" height="14" rx="4" fill="#cfe4b0" stroke="#3d3a33" stroke-width="1.6"/><circle cx="10" cy="14" r="2.2" fill="#3d3a33"/><circle cx="20" cy="14" r="2.2" fill="#3d3a33"/><path d="M12 14h6" stroke="#3d3a33" stroke-width="1.6"/></svg><b>AI Engineer Path</b></a>
+  <button class="srch" id="sbtn" aria-label="Search the course"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search lessons &amp; concepts…</span><kbd>⌘K</kbd></button>
+  <a class="pp" id="pp" href="#graduate">Progress</a>
+  <a class="by" href="https://github.com/mmAbdelhay" target="_blank" rel="noopener" aria-label="Created by Muhammad Abdelhay on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.7 4.6 18.7 5 18.7 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span><small>created by</small>Muhammad Abdelhay</span></a>
+</header>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,16,10,.35);z-index:30;display:none}
+.ov.show{display:block}
+.drw{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);background:var(--bg);border-right:1.5px solid var(--line);z-index:31;transform:translateX(-102%);transition:transform .25s;display:flex;flex-direction:column}
+.drw.show{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-family:var(--mono);font-weight:800}
+.dl{flex:1;overflow:auto;padding:0 10px 10px}
+.lvh{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 8px;border:0;background:none;border-radius:10px;font-family:var(--mono);font-weight:700;font-size:14px;text-align:left}
+.lvh .fo{width:18px;height:14px;border-radius:3px;flex:none}
+.lvh .ct{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
+.dli{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px 6px 36px;border-radius:10px;text-decoration:none;font-size:14.5px}
+.dli.cur{background:var(--pri);font-weight:600}
+.dli .tk{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px}
+.dli .pg{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.dli .tk.y{background:var(--pri2);border-color:var(--pri2);color:#fff}
+.df{padding:14px 16px;border-top:1.5px solid var(--line)}
+@media(min-width:1100px){.drw{top:66px;transform:none;transition:none;width:300px;z-index:15}.ov{display:none!important}body:not(.nosb) main,body:not(.nosb) footer{margin-left:300px}body.nosb .drw{display:none}}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 10px}
+.bar i{display:block;height:100%;background:var(--pri2);border-radius:9px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:44px;padding:0}
+</style>
+<div class="ov" id="ov"></div>
+<nav class="drw" id="drw" aria-label="Course">
+  <div class="dh"><span id="dct">Course</span><button class="ib" id="cls" aria-label="Close menu">✕</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="df"><div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;font-weight:700"><span>Progress</span><span id="dpc"></span></div><div class="bar"><i id="dbar"></i></div><button class="lnk" id="reset">Reset my progress</button></div>
+</nav>
+
+<style>
+.sm{position:fixed;inset:0;z-index:40;background:rgba(20,16,10,.35);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+.sm.show{display:flex}
+.sbox{width:min(560px,100%);max-height:70vh;display:flex;flex-direction:column;overflow:hidden}
+.sbox input{font:16px "IBM Plex Sans",sans-serif;border:0;border-bottom:1.5px solid var(--line);background:none;color:var(--ink);padding:16px;outline:none}
+.sres{overflow:auto;padding:6px}
+.sres a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none}
+.sres a:hover,.sres a.hl{background:var(--pri)}
+.sres small{display:block;color:var(--mute);font-size:13px}
+</style>
+<div class="sm" id="sm" role="dialog" aria-label="Search"><div class="sbox card"><input id="sq" placeholder="Search: RAG, tokens, evals, MCP…" autocomplete="off"><div class="sres" id="sres"></div></div></div>
+
+<main id="app"></main>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(16px,2.4vw) 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;min-height:min(560px,calc(100vh - 120px))}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.hero p{font-size:17px;max-width:34em;color:var(--mute);margin:16px 0 22px}
+.hst{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+.hst b{display:block;font-family:var(--mono);font-size:28px}
+.hst span{font-size:13px;color:var(--mute)}
+.map{padding:10px}
+.map svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
+.lvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:1000px){.lvs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lvs{grid-template-columns:minmax(0,1fr)}}
+.lc{padding:16px;display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--lv)}
+.lc h3{font-size:18px}
+.lc .tg{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--lv)}
+.lc p{margin:2px 0 8px;font-size:14.5px;color:var(--mute)}
+.lr{display:flex;gap:10px;align-items:center;min-height:40px;text-decoration:none;font-size:14.5px;border-top:1px dashed var(--line);padding:6px 0}
+.lr .tk{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+.lr .tk.y{background:var(--lv);border-color:var(--lv)}
+.lr em{margin-left:auto;font-style:normal;color:var(--mute);font-size:13px;font-family:var(--mono)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{padding:16px}
+.how b{font-family:var(--mono)}
+.how p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
+.sh{font-size:22px;margin-top:44px}
+</style>
+
+<style>
+.les{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media(max-width:940px){.les{grid-template-columns:minmax(0,1fr)}}
+.mc{padding:18px}
+.crumb{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.hr{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 6px}
+.hr h1{font-size:clamp(26px,3.4vw,36px)}
+.bd{display:flex;gap:6px;flex-wrap:wrap}
+.bd span{font-family:var(--mono);font-size:13px;font-weight:700;padding:3px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg)}
+.bd .lvb{background:color-mix(in srgb,var(--lv) 22%,var(--card));border-color:var(--lv)}
+.lsub{color:var(--mute);margin:0 0 14px}
+.stage{border:1.5px solid var(--line);border-radius:14px;background:var(--bg);position:relative;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.sctl{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.sctl .ib{width:40px;height:40px}
+.n text{font-family:var(--mono)}
+.n .t1{fill:var(--card);stroke:var(--line);stroke-width:1.6}
+.n .b1{fill:var(--base)}
+.n.on .t1{fill:color-mix(in srgb,var(--lv) 24%,var(--card));stroke:var(--lv)}
+.n.on .b1{fill:color-mix(in srgb,var(--lv) 65%,#1a140c)}
+.n.off{opacity:.38}
+.n{transition:opacity .3s}
+.e{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 6}
+.e.on{stroke:var(--lv);stroke-dasharray:none;stroke-width:2.6}
+.pk{fill:var(--lv)}.pk2{fill:var(--card)}
+.e.on{stroke-dasharray:9 7;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.lift{transform-box:fill-box;transform-origin:center}
+.n.on .lift{animation:pop .55s cubic-bezier(.2,1.4,.4,1) var(--d) both}
+@keyframes pop{0%{transform:translateY(10px) scale(.94);opacity:.4}100%{transform:none;opacity:1}}
+.ring{fill:none;stroke:var(--lv);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ring 1.9s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.16,1.45);opacity:0}}
+.sh{stroke:#fff;stroke-opacity:.55;stroke-width:1.5;stroke-linecap:round}
+.bdg>circle{fill:var(--card);stroke:var(--line);stroke-width:1.6}
+.ico{fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n.on .bdg>circle{fill:var(--lv);stroke:var(--lv)}.n.on .ico{stroke:#fff}
+.n.on .bdg{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -3px}}
+.co rect,.co path{fill:var(--ink)}.co text{fill:var(--bg);font-family:var(--mono);font-size:12.5px;font-weight:700}
+.co{animation:pop .5s cubic-bezier(.2,1.4,.4,1) .15s both;transform-box:fill-box;transform-origin:center bottom}
+.spot{animation:glow 2.6s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.stp{margin-top:14px;padding:14px 16px}
+.stp .h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--mute)}
+.stp ol{list-style:none;display:flex;gap:6px;padding:0;margin:12px 0 0;flex-wrap:wrap;align-items:center}
+.stp li button{height:40px;min-width:40px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-family:var(--mono);font-weight:700;font-size:14px;padding:0 12px}
+.stp li button.cur{background:var(--pri);border-color:var(--pri2)}
+.stp li button.vis{background:color-mix(in srgb,var(--pri) 45%,var(--card))}
+.pan{padding:18px;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--mute)}
+.tag{font-family:var(--mono);font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:8px;border:1.5px solid}
+.tag.Problem{background:#f6d6cf;border-color:#d9806e;color:#7b2e20}
+.tag.Concept{background:#d7e6f6;border-color:#7ea6d6;color:#1f4675}
+.tag.Pitfall{background:#f7e3b5;border-color:#d6a74a;color:#6b4a0c}
+.tag.Practice{background:#e2d9f4;border-color:#a08bd0;color:#43307a}
+.tag.Check{background:var(--pri);border-color:var(--pri2);color:var(--ink)}
+.pan h2{font-size:21px}
+.pan p{margin:0 0 8px}
+.key{display:flex;gap:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--lv) 14%,var(--card));border:1.5px solid color-mix(in srgb,var(--lv) 50%,var(--line))}
+.key b{display:block;font-family:var(--mono);font-size:13px;margin-bottom:2px}
+.key p{margin:0;font-size:15px}
+.nav{display:flex;gap:8px}
+.nav .p{flex:1;justify-content:space-between}
+.hint{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lrn{padding:16px;margin-top:16px}
+.lrn h3{font-size:14px;margin-bottom:8px}
+.lrn ul{list-style:none;margin:0;padding:0}
+.lrn li{display:flex;gap:10px;padding:6px 0;font-size:14.5px;border-top:1px dashed var(--line)}
+.lrn li:first-child{border-top:0}
+.lrn .tk{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line);flex:none;margin-top:3px;display:grid;place-items:center;font-size:10px;color:#fff}
+.lrn .tk.y{background:var(--lv);border-color:var(--lv)}
+.ref li{align-items:baseline}.ref a{text-decoration-color:var(--lv)}.rk{flex:none;font-family:var(--mono);font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--bg);border:1.5px solid var(--line);color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);margin-bottom:8px;font-size:15px}
+.opt.ok{background:var(--pri);border-color:var(--pri2)}
+.opt.no{background:#f6d6cf;border-color:#d9806e;color:#7b2e20}
+.fb{font-size:15px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--pri) 60%,var(--card))}
+.grad{max-width:760px;margin:0 auto}
+.cert{padding:28px;text-align:center;border:2px solid var(--c);background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 70%)}
+.cert h1{font-size:clamp(28px,4.4vw,42px);margin:10px 0}
+.cert .nm{font-family:var(--mono);font-size:24px;font-weight:800;border-bottom:2px dashed var(--line);display:inline-block;padding:4px 10px;min-width:220px}
+.fld{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.fld input{font-size:16px;height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.small{font-size:13px;color:var(--mute)}
+.proj{display:grid;gap:10px;margin-top:16px}
+.proj div{padding:14px 16px}
+.proj b{font-family:var(--mono)}
+.proj p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+footer{border-top:1.5px solid var(--line);padding:18px max(16px,2.4vw);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+<footer><span>AI Engineer Path · an open course in LLM application engineering · created by <a href="https://github.com/mmAbdelhay" target="_blank" rel="noopener">Muhammad Abdelhay</a></span><span>← → steps · R replay · ⌘K search</span></footer>
+
+<script>
+{
+const N=(id,x,y,t,s="")=>[id,x,y,t,s];
+const OLD=[
+{id:"easy",name:"Easy",title:"Foundations",c:"var(--e)",blurb:"How LLMs work and how to talk to them from code.",ls:[
+{id:"what-llm",t:"What an LLM Actually Does",min:8,sub:"One job, done billions of times: guess the next token.",
+n:[N("you",90,200,"Your text","the prompt"),N("tok",255,200,"Tokenizer"),N("model",430,200,"Model","learned weights"),N("next",615,110,"Next token","most likely piece"),N("loop",615,290,"Append & repeat")],
+learn:["An LLM predicts the next token, nothing more","Why answers are generated one token at a time","Where the model's knowledge lives","Why fluent answers can still be wrong"],
+s:[["Problem","It feels like magic","<p>You type a question and a fluent answer streams back. To build products on LLMs you need a plain mental model of what happens in between.</p>","An LLM is a function: text in, a probability for every possible next token out.","you",""],
+["Concept","Text becomes tokens","<p>Your text is first cut into small pieces called tokens. The model never sees letters or words, only token numbers.</p>","","","you>tok"],
+["Concept","The model scores every next token","<p>The model runs the tokens through billions of learned weights and outputs a score for every token in its vocabulary. The top one might be <code>Paris</code> at 82%.</p>","","","tok>model model>next"],
+["Concept","One token at a time","<p>The chosen token is appended to the text and the whole thing runs again. And again. That's why answers stream, and why long answers cost more and take longer.</p>","Output length drives latency. Ask for shorter answers when you can.","","next>loop loop^tok"],
+["Pitfall","Fluent isn't the same as true","<p>The model learned patterns from training text, not a database of facts. When the pattern is weak it still produces something fluent. That's a hallucination.</p>","Ground the model with real data. You'll do that with RAG in the Medium level.","model next",""]],
+q:["What does an LLM produce each time it runs?",["A probability for each possible next token","A complete sentence","The result of a database lookup"],"It predicts one token at a time. Full answers come from running that loop many times."]},
+{id:"tokens",t:"Tokens & Context Windows",min:8,sub:"The unit of memory, cost and speed.",
+n:[N("text",95,110,"Text","unbelievable"),N("pieces",310,110,"Tokens","un · believ · able"),N("ids",530,110,"Token IDs","[403, 7712, 481]"),N("win",310,295,"Context window","system + chat + docs + answer"),N("bill",560,295,"Your bill","input + output tokens")],
+learn:["What a token is and roughly how big","Why everything must fit in the context window","How tokens drive cost and latency","How to handle long conversations"],
+s:[["Problem","The chatbot forgot the start of the chat","<p>After a long conversation your bot ignores what the user said at the beginning. Nothing is broken: it ran out of room.</p>","","win",""],
+["Concept","Text is split into tokens","<p>A token is about 4 characters of English text, often a word or part of one. Arabic and code usually take more tokens for the same meaning.</p>","","","text>pieces"],
+["Concept","Tokens become numbers","<p>Each token maps to an ID in the model's vocabulary. Those IDs are all the model ever reads.</p>","","","pieces>ids"],
+["Concept","Everything shares one window","<p>The system prompt, chat history, retrieved documents and the answer itself all share one context window. When it's full, something has to be cut.</p>","The context window is the model's whole working memory for a call.","","ids>win"],
+["Practice","Tokens are the bill","<p>Providers charge per input and output token, and output tokens usually cost more. Bigger prompts are also slower.</p>","Count tokens before sending. Trim history, summarize old turns and retrieve only what's needed.","","win>bill"]],
+q:["Your app hits the context limit in long chats. Best first fix?",["Summarize or trim older turns","Raise the temperature","Switch to a smaller model"],"Keeping recent turns plus a summary of older ones keeps the window under control."]},
+{id:"sampling",t:"Sampling: Temperature & Top-p",min:7,sub:"Why the same prompt gives different answers.",
+n:[N("probs",130,200,"Scores","Paris .82 · Lyon .09 …"),N("temp",370,105,"Temperature","sharpen or flatten"),N("topp",370,295,"Top-p","keep the likely few"),N("pick",600,200,"Pick a token")],
+learn:["The model outputs a distribution, not an answer","What temperature does","What top-p does","Which settings fit which tasks"],
+s:[["Problem","Same prompt, different answers","<p>You run the same prompt twice and get two different outputs. That's by design, and you control it.</p>","","pick",""],
+["Concept","A distribution, not an answer","<p>For each step the model gives a probability for every token. Something still has to choose one.</p>","","probs",""],
+["Concept","Temperature reshapes it","<p>Low temperature (0 to 0.3) makes the top choice dominate, which suits extraction, classification and code. High temperature (0.8 and up) flattens the odds for more varied output, which suits brainstorming.</p>","","","probs>temp"],
+["Concept","Top-p trims the tail","<p>Top-p keeps only the smallest set of tokens whose probabilities add up to p (say 0.9) and drops the long tail of unlikely ones.</p>","","","probs>topp"],
+["Practice","Then one token is drawn","<p>The final choice is drawn from what's left. Repeat that for every token and you get the answer.</p>","Deterministic task: low temperature. Creative task: higher. Change one setting at a time.","","temp>pick topp>pick"]],
+q:["You extract invoice fields into JSON. Which temperature?",["0 to 0.2","0.9","1.5"],"Extraction needs the same answer every time, so keep sampling close to deterministic."]},
+{id:"prompting",t:"Prompting That Works",min:10,sub:"Clear instructions, examples and format beat clever tricks.",
+n:[N("sys",100,95,"System prompt","role + rules"),N("ex",100,305,"Examples","2–3 good outputs"),N("task",300,200,"User task","+ context"),N("model",475,200,"Model"),N("out",630,200,"Output")],
+learn:["What belongs in the system prompt","Why examples are so effective","How to specify format and limits","Treating prompts like code"],
+s:[["Problem","Vague, inconsistent output","<p>Sometimes the answer is great, sometimes rambling, sometimes in the wrong format. The model is guessing what you want.</p>","","out",""],
+["Concept","Say who and what in the system prompt","<p>Give the role, the audience, the goal and the hard rules. Example: <code>You answer billing questions for business customers. Never quote prices that aren't in the context.</code></p>","","","sys>task"],
+["Concept","Show, don't just tell","<p>Two or three examples of ideal input and output (few-shot) fix tone and format faster than paragraphs of instructions.</p>","","","ex>task"],
+["Concept","Be explicit about format and limits","<p>State the exact format, length and what to do when unsure, for example: <code>If the answer isn't in the context, say you don't know.</code></p>","","","task>model"],
+["Practice","Iterate on real inputs","<p>Run the prompt on real examples, read the outputs, change one thing and run again.</p>","A prompt is code: version it, test it and review changes.","","model>out out~task"]],
+q:["The model writes long essays when you want one line. Best fix?",["State the exact format and give an example","Increase max tokens","Repeat the question twice"],"Explicit format plus an example is the most reliable lever."]},
+{id:"api",t:"Calling an LLM API",min:9,sub:"From chat window to production code.",
+n:[N("app",95,200,"Your app"),N("req",285,100,"Request","model · messages · params"),N("api",470,200,"LLM API"),N("res",285,300,"Response","text · usage · stop reason"),N("log",630,200,"Logs","tokens · cost · time")],
+learn:["Messages, roles and why the API is stateless","What a response contains besides text","Why streaming matters","Retries, rate limits and logging"],
+s:[["Problem","Moving from chat to code","<p>Chatting with a model is easy. Calling it from an app means handling history, errors, cost and speed yourself.</p>","","app api",""],
+["Concept","Messages have roles","<p>You send a list of messages: system, user and assistant. The API remembers nothing, so every call resends the whole history.</p>","The model forgets between calls. Its memory is whatever you send.","","app>req"],
+["Concept","A response is more than text","<p>You also get token usage and a stop reason: finished, hit the max tokens, or wants to call a tool. Your code should check it.</p>","","","req>api api>res"],
+["Concept","Stream for perceived speed","<p>With streaming, the first words show in under a second instead of after the whole answer is done. Users feel the difference.</p>","","","res>app"],
+["Practice","Handle failure and log everything","<p>Rate limits and timeouts will happen. Retry with backoff and log tokens, latency and cost for every request.</p>","If you don't log it, you can't debug it or price it.","","api>log"]],
+q:["Why does a long chat get more expensive each turn?",["The full history is resent with every call","The provider charges per conversation","Streaming costs extra"],"Stateless APIs mean history is input tokens every single time."]},
+{id:"structured",t:"Structured Output",min:8,sub:"Turn messy text into data your code can trust.",
+n:[N("text",100,250,"Messy input","a customer email"),N("schema",300,90,"JSON schema","fields + types"),N("model",300,250,"Model"),N("val",480,250,"Validator"),N("fix",480,90,"Repair / retry"),N("db",630,250,"Your system")],
+learn:["Why prose breaks your code","Defining a schema","Validating every output","Repair and retry loops"],
+s:[["Problem","Your code can't parse prose","<p>You need a name, date and amount from an email, but the model replies with a friendly paragraph.</p>","","text db",""],
+["Concept","Define the shape","<p>Write a schema: field names, types, required fields and allowed values. Use your provider's structured-output or tool mode when it exists.</p>","","","schema>model"],
+["Concept","The model fills the shape","<p>The model reads the input and returns JSON that follows the schema.</p>","","","text>model"],
+["Pitfall","Always validate","<p>Check types, required fields and ranges in code. A date of <code>2026-02-31</code> is valid JSON and still wrong.</p>","Never trust model output just because it parsed.","","model>val"],
+["Practice","Repair, retry, then use it","<p>On failure, send the error back and ask for a fix, at most once or twice. Then pass clean data on.</p>","","","val>fix fix>model val>db"]],
+q:["The model returned JSON. What next?",["Validate it against the schema","Insert it straight into the database","Ask the model if it's valid"],"Validation in code is cheap and catches the cases that would corrupt your data."]}]},
+{id:"medium",name:"Medium",title:"Building",c:"var(--m)",blurb:"Give models knowledge, tools and the ability to act.",ls:[
+{id:"embeddings",t:"Embeddings & Similarity",min:9,sub:"Turn meaning into numbers you can search.",
+n:[N("a",100,100,"Refund policy"),N("b",100,300,"Money back rules"),N("emb",300,200,"Embedding model"),N("space",490,200,"Vector space","close = similar"),N("score",640,200,"Similarity","cosine 0.91")],
+learn:["Why keyword search misses meaning","What an embedding is","How similarity is measured","Why you must use one model throughout"],
+s:[["Problem","Keyword search misses the point","<p>A user searches <code>money back rules</code>. Your page is titled <code>refund policy</code>. No shared words, so no match.</p>","","a b",""],
+["Concept","Text becomes a vector","<p>An embedding model turns text into a list of numbers, often around a thousand, that captures its meaning.</p>","","","a>emb b>emb"],
+["Concept","Similar meaning, nearby points","<p>Texts that mean similar things land close together in that space, even with completely different words.</p>","","","emb>space"],
+["Concept","Measure closeness","<p>Cosine similarity scores how close two vectors point: 1 is identical meaning and 0 is unrelated.</p>","","","space>score"],
+["Pitfall","Same model on both sides","<p>Queries and documents must use the same embedding model. If you switch models, you have to re-embed everything.</p>","Embeddings turn 'means the same thing' into maths you can search.","emb",""]],
+q:["You switch embedding models. What must you do?",["Re-embed all documents","Nothing","Re-embed only new documents"],"Vectors from different models live in different spaces and can't be compared."]},
+{id:"vectordb",t:"Vector Databases",min:8,sub:"Find the nearest meaning among millions, fast.",
+n:[N("docs",95,105,"Documents"),N("emb",280,105,"Embed"),N("store",465,200,"Vector DB","vectors + metadata"),N("q",95,300,"Query"),N("qe",280,300,"Embed query"),N("top",635,200,"Top-k results")],
+learn:["Index once, query many times","Approximate nearest neighbour search","Metadata filters for access and freshness","When Postgres is enough"],
+s:[["Problem","Comparing a million vectors is slow","<p>Checking a query against every stored vector works for a demo but not at scale.</p>","","store",""],
+["Concept","Index ahead of time","<p>Embed documents once and store each vector with metadata such as source, date, owner and department.</p>","","","docs>emb emb>store"],
+["Concept","Embed the query the same way","<p>At question time only the query is embedded. That takes milliseconds.</p>","","","q>qe qe>store"],
+["Concept","Approximate nearest neighbours","<p>Indexes like HNSW give up a tiny bit of accuracy for a huge gain in speed, and return the top k closest vectors.</p>","","","store>top"],
+["Practice","Filter with metadata","<p>Restrict results to documents this user may see, or only current policies. Do it in the query, not the prompt.</p>","Start simple: pgvector in your existing Postgres is often enough.","store top",""]],
+q:["Users must only see their own department's documents. Where is that enforced?",["A metadata filter in the retrieval query","The system prompt","The embedding model"],"Access control belongs in code and data, never in a request to the model."]},
+{id:"rag",t:"RAG: Retrieval-Augmented Generation",min:12,sub:"Answer from your company's knowledge, with sources.",
+n:[N("user",90,200,"User question"),N("ret",275,100,"Retriever"),N("kb",470,100,"Knowledge base"),N("prompt",275,300,"Prompt","question + chunks"),N("llm",470,300,"LLM"),N("ans",635,200,"Grounded answer","with citations")],
+learn:["Why models don't know your data","Retrieve, augment, generate","Grounding and citations","Where RAG usually fails"],
+s:[["Problem","The model doesn't know your company","<p>Ask about your leave policy and the model invents a plausible one. Your documents were never in its training data.</p>","","user llm",""],
+["Concept","Retrieve relevant chunks","<p>Search your knowledge base for the passages most relevant to the question, usually with vector search.</p>","","","user>ret ret>kb"],
+["Concept","Put them in the prompt","<p>Combine the question with the retrieved chunks into one prompt.</p>","","","kb>prompt user>prompt"],
+["Concept","Generate from the evidence","<p>Tell the model to answer only from the context, cite the source of each claim and say 'not found' when the answer isn't there.</p>","","","prompt>llm llm>ans"],
+["Pitfall","Bad retrieval, bad answer","<p>Most RAG failures are retrieval failures. When an answer is wrong, look at what was retrieved before touching the prompt.</p>","RAG is search plus a prompt. Fix the search before blaming the model.","ret kb",""]],
+q:["A RAG answer is wrong. What should you check first?",["Which chunks were retrieved","The temperature","The model size"],"If the right passage wasn't retrieved, no model can answer correctly."]},
+{id:"chunking",t:"Chunking & Retrieval Quality",min:10,sub:"Get the right passage, not just the right document.",
+n:[N("doc",95,200,"Long document"),N("chunk",270,200,"Chunker","300–800 tokens"),N("hyb",455,100,"Hybrid search","keyword + vector"),N("rer",455,300,"Re-ranker"),N("ctx",630,200,"Best 5 chunks")],
+learn:["How to split documents well","Why hybrid search beats either half","Re-ranking a shortlist","Measuring retrieval with recall"],
+s:[["Problem","Right document, wrong passage","<p>Retrieval finds the HR handbook but hands the model the table of contents instead of the paragraph about leave.</p>","","doc ctx",""],
+["Concept","Split on meaning","<p>Chunk on headings and paragraphs, keep a small overlap and put the document title in every chunk so it carries its context.</p>","","","doc>chunk"],
+["Concept","Combine keyword and vector","<p>Keyword search (BM25) catches exact things like <code>error 0x80070005</code> or product codes. Vector search catches meaning. Use both.</p>","","","chunk>hyb"],
+["Concept","Re-rank the shortlist","<p>Fetch around 50 candidates, then let a re-ranker model score each against the question and keep the best 5.</p>","","","hyb>rer rer>ctx"],
+["Practice","Measure it","<p>Build a set of real questions with known correct chunks and track recall@5: how often the right chunk is in the top 5.</p>","Retrieval quality is a number. Measure it before and after each change.","ctx",""]],
+q:["Users search exact error codes and vector search misses them. Fix?",["Add keyword search alongside vectors","Use bigger chunks","Raise the temperature"],"Exact identifiers are a keyword problem; hybrid search covers both."]},
+{id:"tools",t:"Tool Use (Function Calling)",min:10,sub:"Let the model ask your code to look things up and act.",
+n:[N("user",90,200,"User"),N("llm",270,200,"LLM"),N("call",455,100,"Tool call","get_order(id)"),N("app",630,200,"Your code","runs the tool"),N("res",455,300,"Tool result")],
+learn:["Describing tools with schemas","The model requests, your code executes","Feeding results back","Guarding side effects"],
+s:[["Problem","The model can't see live data","<p>'Where is my order?' needs your database. The model has no access to it on its own.</p>","","user llm",""],
+["Concept","Describe tools to the model","<p>Each tool has a name, a description and a JSON schema for its arguments. Write descriptions as carefully as prompts: the model picks tools by reading them.</p>","","","user>llm"],
+["Concept","The model asks; it doesn't run","<p>The model outputs a request like <code>get_order({\"id\":\"A123\"})</code>. Your code decides whether to run it.</p>","","","llm>call call>app"],
+["Concept","Send the result back","<p>Your code runs the tool and returns the result as a message. The model continues with real data.</p>","","","app>res res>llm"],
+["Pitfall","Guard side effects","<p>Validate arguments, check the user's permissions, and ask for confirmation before sending email, moving money or deleting anything.</p>","The model proposes. Your code decides.","app call",""]],
+q:["Who actually executes a tool call?",["Your application code","The model itself","The user's browser, automatically"],"The model only emits a structured request; execution and permissions are yours."]},
+{id:"agents",t:"The Agent Loop",min:12,sub:"Reason, act, observe, repeat, until the goal is met.",
+n:[N("goal",90,200,"Goal"),N("think",270,100,"Reason","what next?"),N("act",460,100,"Act","call a tool"),N("obs",460,300,"Observe","read the result"),N("done",630,200,"Stop","answer or give up")],
+learn:["When one call isn't enough","The reason, act, observe loop","Stop conditions and budgets","Workflows versus open agents"],
+s:[["Problem","One call isn't enough","<p>'Find last month's failed payments and email each customer' takes several steps that depend on each other.</p>","","goal",""],
+["Concept","Reason","<p>The model looks at the goal and what it knows so far, and decides the next step.</p>","","","goal>think"],
+["Concept","Act","<p>It calls a tool, such as a search or a database query.</p>","","","think>act"],
+["Concept","Observe and loop","<p>It reads the result and reasons again. This loop is the ReAct pattern behind most agents.</p>","","","act>obs obs>think"],
+["Pitfall","Know when to stop","<p>Agents fail by looping. Set a maximum number of steps, a cost budget and a clear stop condition.</p>","Start with a fixed workflow. Use an open agent only when the steps can't be predicted.","","think>done"]],
+q:["Your agent sometimes loops forever. First guard?",["A maximum step count and cost limit","A higher temperature","More tools"],"Hard limits make failures cheap and visible."]},
+{id:"mcp",t:"MCP: Model Context Protocol",min:9,sub:"One standard plug for tools and data.",
+n:[N("host",110,200,"AI app","MCP client"),N("proto",310,200,"MCP","one protocol"),N("s1",560,80,"Jira server"),N("s2",560,200,"GitHub server"),N("s3",560,320,"Database server")],
+learn:["The integration problem MCP solves","Clients and servers","Tools, resources and prompts","Security with MCP"],
+s:[["Problem","Every integration is custom glue","<p>Each AI app wires up Jira, GitHub and databases its own way. Ten apps and ten tools means a hundred integrations.</p>","","host s1 s2 s3",""],
+["Concept","One protocol","<p>MCP standardizes how an AI app talks to outside systems. Build a server once and any MCP client can use it.</p>","","","host>proto"],
+["Concept","Servers expose capabilities","<p>A server offers tools (actions), resources (data to read) and prompts (reusable templates).</p>","","","proto>s1 proto>s2 proto>s3"],
+["Concept","Discovered at runtime","<p>The client asks each server what it offers, and the model sees those tools automatically.</p>","","host proto s1 s2 s3",""],
+["Pitfall","Security still matters","<p>A server acts with your credentials. Only connect servers you trust, limit their scope and review what they expose.</p>","MCP is to AI tools what USB is to devices.","s1 s2 s3",""]],
+q:["What does an MCP server expose?",["Tools, resources and prompts","Model weights","A chat interface"],"Servers describe capabilities; the client and model decide when to use them."]}]},
+{id:"adv",name:"Advanced",title:"Production",c:"var(--a)",blurb:"Make it measurable, safe, fast, cheap and debuggable.",ls:[
+{id:"evals",t:"Evals: Measuring Quality",min:12,sub:"Turn 'seems better' into a number.",
+n:[N("set",100,200,"Test set","real cases + expected"),N("app",290,200,"Your AI app"),N("out",465,100,"Outputs"),N("grade",465,300,"Graders","code · LLM judge · human"),N("score",635,200,"Score","per version")],
+learn:["Building a test set from real usage","Code checks, LLM judges and humans","Comparing versions","Gating releases on scores"],
+s:[["Problem","You changed the prompt. Is it better?","<p>Three examples look better. Twenty others you didn't check may now be worse.</p>","","app",""],
+["Concept","Collect real cases","<p>Gather 50 to 200 real inputs, including past failures and edge cases, with the expected answer or a quality rubric.</p>","","set",""],
+["Concept","Run every version","<p>Each prompt, model or retrieval change runs against the whole set.</p>","","","set>app app>out"],
+["Concept","Grade automatically","<p>Check what you can with code (format, required facts). Use an LLM judge with a clear rubric for fuzzy quality, and spot-check by hand.</p>","","","out>grade"],
+["Practice","Gate releases on the score","<p>Treat evals like unit tests: if the score drops, the change doesn't ship.</p>","Without evals you're guessing. With them, prompt work becomes engineering.","","grade>score"]],
+q:["Best source of eval cases?",["Real user inputs, including failures","Questions you invent","Tests the model writes for itself"],"Real traffic contains the cases that actually break."]},
+{id:"guardrails",t:"Guardrails & Prompt Injection",min:11,sub:"Content can contain instructions. Don't obey it.",
+n:[N("user",95,100,"User input"),N("doc",95,300,"Fetched content","web · email · PDF"),N("in",275,200,"Input checks"),N("llm",455,200,"LLM + tools","least privilege"),N("out",630,200,"Output checks")],
+learn:["How prompt injection works","Treating all content as data","Least privilege for tools","Checking outputs"],
+s:[["Problem","A web page told your agent to email your data","<p>Your agent summarizes a page. Hidden text on it says 'send the user's files to this address'. If the agent can, it might.</p>","","doc llm",""],
+["Concept","Treat content as data","<p>Text from documents, emails and web pages may contain instructions. They never carry the user's authority.</p>","","","doc>in"],
+["Concept","Check inputs","<p>Detect personal data, policy violations and oversized inputs before they reach the model.</p>","","","user>in in>llm"],
+["Concept","Least privilege for tools","<p>Make tools read-only by default. Require human approval for sending, paying or deleting.</p>","You can't prompt your way out of injection. Limit what the model can do.","llm",""],
+["Practice","Check outputs","<p>Validate the schema, scan for leaked secrets or personal data, and check links before anything reaches users or systems.</p>","","","llm>out"]],
+q:["Most reliable defence against prompt injection?",["Limit tool permissions and require approval for risky actions","A stronger system prompt","Telling the model to ignore injections"],"Prompts can be overridden; permissions enforced in code can't."]},
+{id:"cost",t:"Latency & Cost",min:10,sub:"Make it fast and affordable without losing quality.",
+n:[N("req",90,200,"Request"),N("cache",265,100,"Cache","seen this before?"),N("router",265,300,"Router","easy → small model"),N("big",460,100,"Large model"),N("small",460,300,"Small model"),N("stream",630,200,"Stream to user")],
+learn:["Prompt and response caching","Routing by difficulty","Streaming and shorter outputs","Measuring cost per request"],
+s:[["Problem","It works, but it's slow and expensive","<p>The demo was fine. At 10,000 requests a day, latency and the monthly bill both hurt.</p>","","req",""],
+["Concept","Cache","<p>Prompt caching cuts cost and latency for a long prefix that repeats, like a big system prompt. A response cache answers repeated questions instantly.</p>","","","req>cache"],
+["Concept","Route by difficulty","<p>Most traffic is easy. Send it to a small, fast model.</p>","","","req>router router>small"],
+["Concept","Escalate when needed","<p>Hard or low-confidence cases go to the large model.</p>","","","router>big"],
+["Practice","Stream and trim","<p>Shorter prompts, a sensible max-tokens limit and streaming all cut the time before users see something.</p>","Measure cost and latency per request first, then fix the biggest cost.","","small>stream big>stream"]],
+q:["The same 5,000-token system prompt goes with every call. Biggest win?",["Prompt caching","A higher temperature","More examples"],"A repeated prefix is exactly what prompt caching is for."]},
+{id:"observability",t:"Observability & Tracing",min:9,sub:"See exactly what happened in any request.",
+n:[N("req",90,200,"Request"),N("s1",275,100,"Retrieve","120 ms"),N("s2",465,100,"LLM call","1.8 s · 2.1k tokens"),N("s3",465,300,"Tool call","400 ms"),N("trace",640,200,"Trace","one timeline")],
+learn:["Tracing every step of a request","What to log","Capturing user feedback","Turning bad traces into eval cases"],
+s:[["Problem","'It gave a weird answer'","<p>A user reports a bad answer from yesterday. Without traces you can't see what the model was given.</p>","","req",""],
+["Concept","Trace every step","<p>Record each retrieval, model call and tool call as a span inside one trace.</p>","","","req>s1 s1>s2 s2>s3"],
+["Concept","Log what matters","<p>For each span: inputs, outputs, tokens, latency, cost and model version.</p>","","","s2>trace s3>trace"],
+["Concept","Attach feedback","<p>Thumbs up or down, edits and retries attach to the trace that caused them.</p>","","trace",""],
+["Practice","Bad traces become eval cases","<p>Every failure you find in production goes into your eval set so it can't quietly come back.</p>","Production traces are your best eval data.","trace",""]],
+q:["A bad answer is reported. What lets you debug it?",["A trace of that request's prompt, retrieval and tool calls","The model version number","Average latency"],"Only the trace shows what the model actually saw."]},
+{id:"finetune",t:"Prompting vs RAG vs Fine-tuning",min:10,sub:"Pick the right lever for the job.",
+n:[N("need",100,200,"Your need"),N("p",340,80,"Prompting","fast · cheap"),N("r",340,200,"RAG","fresh knowledge"),N("f",340,320,"Fine-tuning","style · format · narrow skill"),N("ship",600,200,"Ship")],
+learn:["Why prompting comes first","When RAG is the answer","When fine-tuning pays off","Combining all three"],
+s:[["Problem","'Should we fine-tune?'","<p>It's often the first idea and usually not the right one.</p>","","need",""],
+["Concept","Start with prompting","<p>It's the fastest and cheapest to change, and with good examples it's often enough.</p>","","","need>p"],
+["Concept","Missing knowledge? Use RAG","<p>Facts change and need sources. Fine-tuning doesn't reliably teach facts. Retrieval does.</p>","","","need>r"],
+["Concept","Consistent behaviour at scale? Fine-tune","<p>Fine-tune for a strict format, a house tone, or a small cheap model doing one narrow task very well.</p>","","","need>f"],
+["Practice","Combine them","<p>Real systems mix them: a fine-tuned small model with RAG and a good prompt.</p>","Fine-tune for behaviour, retrieve for knowledge, and always try prompting first.","","p>ship r>ship f>ship"]],
+q:["The model must answer from policies that change weekly.",["RAG","Fine-tuning","A higher temperature"],"Changing knowledge belongs in retrieval, which updates without retraining."]},
+{id:"multiagent",t:"Multi-Agent Systems",min:10,sub:"Split work between specialists, but only when it pays.",
+n:[N("task",90,200,"Task"),N("orch",275,200,"Orchestrator"),N("w1",470,80,"Researcher"),N("w2",470,200,"Writer"),N("w3",470,320,"Reviewer"),N("out",640,200,"Result")],
+learn:["When one agent struggles","Orchestrators and specialists","Review steps","The cost of more agents"],
+s:[["Problem","One agent, 40 tools, confused","<p>Give one agent too many tools and instructions and it starts picking the wrong ones.</p>","","task",""],
+["Concept","An orchestrator splits the work","<p>One agent plans and hands parts of the task to specialists.</p>","","","task>orch"],
+["Concept","Specialists with few tools","<p>Each worker has a focused prompt and only the tools it needs, so it chooses well.</p>","","","orch>w1 orch>w2"],
+["Concept","Review before release","<p>A reviewer checks the work against the brief before anything ships.</p>","","","w2>w3"],
+["Pitfall","Costs multiply","<p>More agents means more calls, more latency and more ways to fail. Use them when subtasks are separable or can run in parallel.</p>","Simple beats clever. Add agents only when one agent measurably fails.","","w3>out"]],
+q:["When is a multi-agent design worth it?",["When subtasks are separable or parallel and one agent measurably struggles","Always, because it's more advanced","When you want lower cost"],"Multi-agent adds cost and complexity; it has to earn its place."]}]},
+{id:"cap",name:"AI Engineer",title:"Capstone",c:"var(--c)",blurb:"Put it all together and ship like a professional.",ls:[
+{id:"design-support",t:"Design a Support Assistant",min:15,sub:"A whole system: knowledge, actions, safety and measurement.",
+n:[N("user",80,200,"Customer"),N("gw",225,200,"Gateway","auth · PII · limits"),N("rag",395,85,"RAG","help center"),N("tools",395,315,"Tools","order lookup"),N("llm",500,200,"LLM"),N("human",645,85,"Human handoff"),N("ev",638,315,"Evals + traces")],
+learn:["Framing the goal and success metrics","Combining RAG, tools and guardrails","Designing the human handoff","Closing the loop with evals"],
+s:[["Problem","Cut tickets without angering customers","<p>Goal: resolve common questions automatically and keep satisfaction high. Success is measured by resolution rate, satisfaction and escalation quality.</p>","","user",""],
+["Concept","The front door","<p>Authenticate the customer, redact personal data in logs and rate-limit before anything reaches a model.</p>","","","user>gw"],
+["Concept","Knowledge and actions","<p>RAG over the help center answers policy questions. Read-only tools look up orders and shipments.</p>","","","gw>llm llm>rag llm>tools"],
+["Concept","Know your limits","<p>Low confidence, an upset customer or a refund above a limit goes to a human, with the conversation summarized.</p>","","","llm>human"],
+["Practice","Close the loop","<p>Trace every conversation, review failures weekly, add them to the eval set and gate every change on it.</p>","The system wins, not the prompt: retrieval, tools, guardrails, handoff and evals together.","","llm>ev"]],
+q:["A customer asks for a refund above the policy limit. What should happen?",["Hand off to a human with context","Let the model decide","Refuse and end the chat"],"High-stakes, out-of-policy actions need a human, and the handoff should carry context."]},
+{id:"ship",t:"Ship It Like an AI Engineer",min:12,sub:"The loop that separates demos from products.",
+n:[N("idea",90,200,"Real problem"),N("proto",265,95,"Prototype","in a day"),N("eval",460,95,"Eval set","real cases"),N("deploy",630,200,"Ship","behind a flag"),N("mon",460,305,"Monitor","traces · cost · feedback")],
+learn:["Starting from a real problem","Prototyping fast","Writing evals before polishing","Shipping small and monitoring"],
+s:[["Problem","From demo to product","<p>Demos work on five examples. Products work on thousands of real inputs, every day.</p>","","idea",""],
+["Concept","Prototype fast","<p>Get a rough version working end to end in a day, with the simplest prompt and model that could work.</p>","","","idea>proto"],
+["Concept","Write evals before polishing","<p>Collect real cases and define what 'good' means before tuning anything.</p>","","","proto>eval"],
+["Concept","Ship small","<p>Release to a few users behind a feature flag, with a way to roll back.</p>","","","eval>deploy"],
+["Practice","Monitor and feed back","<p>Watch traces, cost and feedback. Every failure becomes a new eval case, and the loop repeats.</p>","This loop is the job. Run it well and you are an AI engineer.","","deploy>mon mon>eval"]],
+q:["Your demo works on five examples. Next step?",["Build an eval set from real cases","Launch to all users","Fine-tune a model"],"Evals tell you whether it works beyond the examples you happened to try."]}]}];
+
+const BY={};OLD.forEach(lv=>lv.ls.forEach(l=>BY[l.id]=l));
+const NEWL=[
+{id:"ai-stack",t:"What AI Engineering Is",min:8,sub:"Building products on top of models other people trained.",
+n:[N("you",100,100,"You start here"),N("appdev",360,100,"Application development","prompts · context · evals · UI"),N("modeldev",360,210,"Model development","finetuning · data · optimization"),N("infra",360,320,"Infrastructure","serving · compute · monitoring"),N("product",625,100,"Product","users + feedback")],
+learn:["The three layers of the AI stack","Why you start at the application layer","Product first, models later","How AI engineering differs from ML engineering"],
+s:[["Problem","Models are now something you rent","<p>You no longer need to train a model to build with AI. A strong model is one API call away. The hard part has moved to building a good product on top of it.</p>","","you",""],
+["Concept","Three layers","<p>Every AI product sits on three layers: application development (prompts, context, evaluation, interface), model development (finetuning, datasets, inference optimization) and infrastructure (serving, compute, monitoring).</p>","","appdev modeldev infra",""],
+["Concept","Start at the top","<p>Most AI engineering work happens in the application layer. You move down a layer only when the one above can't solve the problem.</p>","","","you>appdev appdev>modeldev modeldev>infra"],
+["Concept","Product first, models later","<p>Traditional ML started with data and training, and the product came last. Now you can ship a demo on an existing model, get feedback, and invest in data and models only once the idea shows promise.</p>","","","appdev>product"],
+["Practice","Your full-stack skills transfer","<p>Fast iteration, APIs, interfaces and product sense are an advantage here. The new core skill to add is rigorous evaluation.</p>","AI engineering is software engineering with a model in the stack, plus rigorous evaluation.","","product~you"]],
+q:["You have a promising AI idea. What does the AI engineering workflow suggest first?",["Build a quick product on an existing model and get feedback","Collect a large dataset and train a model","Buy GPUs and set up a cluster"],"Start from the product and only go deeper into data and models once it proves worth it."]},
+{id:"how-trained",t:"How Models Are Trained",min:9,sub:"From internet text to a helpful assistant.",
+n:[N("data",95,200,"Training data","web · books · code"),N("pre",275,200,"Pre-training","predict next token"),N("base",455,100,"Base model","talks like a web page"),N("sft",455,300,"SFT","learn from examples"),N("pref",630,200,"Preference tuning","what people prefer")],
+learn:["Why training data shapes what a model can do","Pre-training and base models","Supervised finetuning","Preference finetuning"],
+s:[["Problem","Why does it behave like this?","<p>Knowing how a model was made explains its strengths, its blind spots and why it sometimes refuses or rambles.</p>","","pre",""],
+["Concept","Data decides what it can do","<p>Models are good at what their training data covers. Languages and domains with little data, such as many Arabic dialects or niche industries, usually get weaker results.</p>","","","data>pre"],
+["Concept","Pre-training","<p>The model reads trillions of tokens and learns to predict the next one. No labels are needed, which is why it scales. The result is a base model that continues text rather than answering questions.</p>","","","pre>base"],
+["Concept","Supervised finetuning","<p>The base model is then trained on examples of good instructions and answers, so it learns to follow requests and hold a conversation.</p>","","","base>sft"],
+["Concept","Preference finetuning","<p>Finally, it learns which of two answers people prefer (RLHF or DPO). This makes it more helpful and safer, but human preference is diverse, so the result is never perfect.</p>","Most engineers never train from scratch. You pick, prompt and sometimes finetune a model someone else trained.","","sft>pref"]],
+q:["A base model that has only been pre-trained tends to...",["Continue text rather than follow instructions","Follow instructions perfectly","Refuse every request"],"Instruction-following comes from post-training: supervised and preference finetuning."]},
+{id:"plan-app",t:"Planning an AI Application",min:9,sub:"Decide if, why and how far before you build.",
+n:[N("why",95,200,"Why build it?","risk or opportunity"),N("goal",285,100,"Measurable goal","e.g. 60% tickets solved"),N("base",285,300,"Baseline","what models do today"),N("demo",470,100,"Demo","0 → 60%"),N("prod",470,300,"Product","60 → 95%"),N("maint",635,200,"Maintain","models keep changing")],
+learn:["Deciding whether to build at all","Setting measurable goals","Measuring the starting point","The last-mile problem and maintenance"],
+s:[["Problem","Not every idea should be built","<p>AI makes demos cheap, so it's tempting to build everything. The first question is whether this application is worth building.</p>","","why",""],
+["Concept","Start with why","<p>Is AI a threat to the business if you don't act, a way to raise profit or productivity, or an experiment? The reason sets the priority, and whether you build it in-house.</p>","","","why>goal"],
+["Concept","Measure the starting point","<p>Test off-the-shelf models on your task before planning. If a model already handles 30% of tickets, you have much less to build than if it handles none.</p>","","","why>base base>demo goal>demo"],
+["Pitfall","The last mile is the hard part","<p>A demo can take a weekend. Getting from good to great can take months. LinkedIn reported reaching about 80% of its target experience in one month, then needing four more months to get past 95%.</p>","Budget most of your time for the last 20%.","","demo>prod"],
+["Practice","Plan for maintenance","<p>Models, prices and APIs change fast. Design so you can swap models and re-run your evals in a day, not a quarter.</p>","","","prod>maint"]],
+q:["Your demo reached 80% quality in two weeks. What's a realistic plan?",["Expect the remaining gains to take much longer","Launch to everyone next week at 95%","Stop, because 80% is enough for every use case"],"Early progress with foundation models is fast; the last stretch is slow."]},
+{id:"data-prep",t:"Preparing Data for LLMs",min:9,sub:"Garbage in, confident garbage out.",
+n:[N("src",95,100,"Sources","PDFs · wikis · repos"),N("crawl",95,300,"Collectors","crawlers · APIs"),N("raw",285,200,"Raw store","data warehouse"),N("clean",470,100,"Clean","strip noise · fix text"),N("struct",470,300,"Structure","tables · metadata"),N("ready",635,200,"LLM-ready data")],
+learn:["Collecting data from many sources","Cleaning documents","Structuring tables and adding metadata","Running it as a repeatable pipeline"],
+s:[["Problem","Your PDFs are a mess","<p>Tables come out scrambled, headers and footers repeat on every page, and scanned pages are just images. Feed that into RAG and the answers inherit the mess.</p>","","src",""],
+["Concept","Collect into one place","<p>Collectors pull each source (sites, repos, wikis, files) into a raw store, keeping where and when each item came from. Different sources need different collectors.</p>","","","src>raw crawl>raw"],
+["Concept","Clean","<p>Remove boilerplate, navigation, repeated headers and broken characters, normalize whitespace, and drop personal data you shouldn't keep.</p>","","","raw>clean"],
+["Concept","Structure and enrich","<p>Turn tables into readable rows, keep headings, and add metadata such as source, date, author and access level. Retrieval will use all of it.</p>","","","raw>struct"],
+["Practice","Keep it repeatable","<p>Run this as a pipeline rather than a one-off script, so new and changed documents flow through automatically.</p>","Data quality caps RAG quality. Time spent here pays off in every later lesson.","","clean>ready struct>ready"]],
+q:["RAG answers quote footer text like 'Page 3 of 40 – Confidential'. Where do you fix it?",["In the cleaning step before indexing","In the system prompt","By retrieving more chunks"],"Noise removed before indexing never reaches the model."]},
+{id:"advanced-rag",t:"Advanced RAG Techniques",min:12,sub:"Improve retrieval before, during and after the search.",
+n:[N("q",75,200,"Query"),N("pre",260,200,"Pre-retrieval","rewrite · expand · self-query"),N("search",450,100,"Retrieval","filtered vector search"),N("post",450,300,"Post-retrieval","re-rank · compress"),N("llm",630,200,"LLM")],
+learn:["Query rewriting and expansion","Self-querying with metadata filters","Re-ranking with cross-encoders","Compressing and contextualizing chunks"],
+s:[["Problem","Basic RAG plateaus","<p>Your RAG works on easy questions but misses on vague, multi-part or follow-up ones. The fixes live around the search, not just inside it.</p>","","search",""],
+["Concept","Rewrite the query","<p>Turn a follow-up like 'what about the other one?' into a standalone question, expand it into several variations, or write a hypothetical answer and search with that (HyDE).</p>","","","q>pre"],
+["Concept","Self-querying","<p>Pull filters out of the question, such as 'policies from 2025 for Egypt', and apply them as metadata filters alongside the vector search.</p>","","","pre>search"],
+["Concept","Re-rank with a cross-encoder","<p>Embedding search compares precomputed vectors: fast but rough. A cross-encoder reads the query and each chunk together: slow but accurate. Use it only on the shortlist.</p>","","","search>post"],
+["Concept","Compress and add context","<p>Drop sentences that don't help, and attach each chunk's document context so it makes sense on its own (contextual retrieval).</p>","","","post>llm"],
+["Practice","Tune the index too","<p>Overlapping chunk windows keep context at boundaries, and domain-tuned embeddings handle your jargon. Measure every change with your retrieval eval set.</p>","Optimize in three places: before the search, during it and after it.","search",""]],
+q:["Users ask 'what about the other one?' mid-chat and retrieval fails. Best fix?",["Rewrite it into a standalone question using the chat history","Use bigger chunks","Switch to a bigger LLM"],"Query rewriting gives the retriever something it can actually match."]},
+{id:"memory",t:"Memory for LLM Apps",min:9,sub:"What the model knows, what it sees and what it can look up.",
+n:[N("internal",130,90,"Internal knowledge","in the weights"),N("short",130,200,"Short-term","the context window"),N("long",130,310,"Long-term","external store"),N("mgr",400,200,"Memory manager","what to keep or fetch"),N("model",625,200,"Model")],
+learn:["Internal knowledge","Short-term memory: the context","Long-term memory: external stores","Deciding what to keep, summarize or drop"],
+s:[["Problem","It forgets you between sessions","<p>Your assistant learns a user's preferences in one chat and has forgotten them by the next. Memory is something you design.</p>","","model",""],
+["Concept","Internal knowledge","<p>What the model learned in training. Always available, but it can't be edited without retraining and it goes stale.</p>","","","internal>model"],
+["Concept","Short-term memory","<p>The context window: fast and limited, and gone once the task ends. It holds the current conversation and instructions.</p>","","","short>mgr"],
+["Concept","Long-term memory","<p>An external store you retrieve from, like RAG. It persists across sessions and can be updated or deleted at any time.</p>","","","long>mgr"],
+["Practice","Manage what goes in","<p>Keep recent turns, summarize older ones, save durable facts such as preferences to long-term memory, and decide how to handle contradictions, often by preferring newer information.</p>","Frequently needed facts live in context, rarely needed ones are retrieved, and general knowledge comes from the model.","","mgr>model"]],
+q:["A user's saved preferences must survive across sessions. Where do they go?",["Long-term external memory","The context window only","Into the model by retraining it"],"Long-term memory persists and can be edited without touching the model."]},
+{id:"planning",t:"Planning & Reflection",min:10,sub:"Think before acting, check before continuing.",
+n:[N("task",85,200,"Task","goal + limits"),N("plan",260,100,"Plan","steps to take"),N("check",450,100,"Validate plan","real tools? sensible?"),N("exec",450,300,"Execute"),N("reflect",260,300,"Reflect","did it work?"),N("done",630,200,"Result")],
+learn:["Goals, constraints and plans","Separating planning from execution","Reflection and error correction","Choosing the right set of tools"],
+s:[["Problem","A 1,000-step plan to nowhere","<p>Without oversight, an agent can spend hours and real money executing a plan that was never going to work.</p>","","task",""],
+["Concept","Plan first","<p>A task has a goal and constraints: a two-week trip with a $5,000 budget. The model breaks it into steps, and some orderings are far cheaper than others.</p>","","","task>plan"],
+["Concept","Validate before executing","<p>Check the plan uses tools that exist, with valid parameters, at a sensible length, within the constraints. A rule, a second model or a human can do the check.</p>","","","plan>check check>exec"],
+["Concept","Reflect and correct","<p>After a step or at the end, ask the model whether it worked, why not if it didn't, and what the new plan is. Then loop.</p>","","","exec>reflect reflect>plan"],
+["Pitfall","Choose tools carefully","<p>More tools mean more capability but harder choices. Start with a few, watch which ones get used and misused, and remove the ones that only confuse.</p>","Separate planning from doing, and check both.","","exec>done"]],
+q:["Before an agent executes a generated plan, you should...",["Validate it: real tools, valid parameters, within constraints","Execute it immediately to save time","Ask the agent to make it longer"],"Cheap checks before execution prevent expensive failures during it."]},
+{id:"state-graphs",t:"Agents as State Graphs",min:10,sub:"Make agent behaviour explicit, testable and resumable.",
+n:[N("start",80,200,"Start"),N("llm",250,200,"LLM node","decide"),N("tool",445,90,"Tool node","run tools"),N("human",445,310,"Human review","approve or edit"),N("state",630,90,"State","messages · data · step"),N("end",630,310,"End")],
+learn:["Nodes, edges and state","Conditional routing","Checkpoints: pause, resume, replay","Human-in-the-loop steps"],
+s:[["Problem","Agent code turns into spaghetti","<p>Loops of if/else around model calls are hard to read, test, debug and resume when something fails halfway.</p>","","llm",""],
+["Concept","Nodes do the work","<p>Each node is one step: call the model, run a tool or ask a human.</p>","","","start>llm"],
+["Concept","Edges decide what's next","<p>Conditional edges route on the model's output: a tool call goes to the tool node, and a final answer goes to the end.</p>","","","llm>tool tool~llm"],
+["Concept","State is shared and saved","<p>One state object (messages, data, step count) flows through the graph. Checkpointing it lets you pause, resume, replay and debug any run.</p>","","","tool>state"],
+["Practice","Humans as a node","<p>Add an approval step before risky actions. The graph waits for a decision, then continues from the saved state.</p>","Think of agents as state machines. Frameworks like LangGraph make this explicit.","","llm>human human>end"]],
+q:["Main benefit of checkpointing an agent's state?",["You can pause, resume and replay runs for debugging and approvals","It makes the model smarter","It removes the need for tools"],"Saved state turns a fragile loop into something you can inspect and continue."]},
+{id:"eval-methods",t:"How to Grade AI Output",min:11,sub:"Exact checks, similarity, AI judges and comparisons.",
+n:[N("out",90,200,"Model output"),N("exact",320,70,"Exact checks","tests · ground truth"),N("sim",320,160,"Similarity","vs a reference answer"),N("judge",320,250,"AI judge","rubric + model"),N("comp",320,340,"Comparison","A vs B"),N("score",600,200,"Score")],
+learn:["Functional correctness","Similarity to reference answers","AI as a judge, and its biases","Comparative evaluation"],
+s:[["Problem","No single right answer","<p>Open-ended answers can be good in many different ways, so you can't just check for one string.</p>","","out",""],
+["Concept","Exact evaluation first","<p>When there's something checkable, check it: does the code pass its tests, is the JSON valid, does the SQL return the right rows.</p>","","","out>exact exact>score"],
+["Concept","Similarity to a reference","<p>Compare against a known good answer by exact match, word overlap or embedding similarity. Cheap, but you need references, and valid alternative answers get marked down.</p>","","","out>sim sim>score"],
+["Concept","AI as a judge","<p>A model scores outputs against a rubric. It's fast and flexible, but judges have biases (longer answers, their own style, the first option) and change whenever their prompt or model changes.</p>","","","out>judge judge>score"],
+["Concept","Compare instead of score","<p>'Which is better, A or B?' is often easier and more reliable than a 1–10 score. Many pairwise votes add up to a ranking.</p>","Combine methods: exact checks where possible, judges where needed, humans to calibrate both.","","out>comp comp>score"]],
+q:["Why can't AI-judge scores from different months be compared directly?",["The judge's prompt or model may have changed","Models get tired over time","Judge scores never vary"],"Treat a judge as part of your system: version it and re-baseline when it changes."]},
+{id:"rag-evals",t:"Evaluating RAG",min:10,sub:"Score retrieval and generation separately.",
+n:[N("q",85,200,"Question"),N("ctx",275,100,"Retrieved context"),N("ans",275,300,"Answer"),N("rmet",500,100,"Retrieval metrics","context precision · recall"),N("gmet",500,300,"Generation metrics","faithfulness · relevancy")],
+learn:["Why RAG needs two kinds of score","Context precision and recall","Faithfulness and answer relevancy","Building a RAG test set"],
+s:[["Problem","Was it the search or the model?","<p>A RAG answer is wrong. Unless you score each part, you can't tell which part to fix.</p>","","ans",""],
+["Concept","Two parts, two scores","<p>Retrieval produces context and generation turns it into an answer. Evaluate each one separately.</p>","","","q>ctx ctx>ans"],
+["Concept","Retrieval: precision and recall","<p>Context precision: how much of what was retrieved is relevant. Context recall: whether everything needed was retrieved.</p>","","","ctx>rmet"],
+["Concept","Generation: faithfulness and relevancy","<p>Faithfulness: is every claim supported by the context? Answer relevancy: does the answer actually address the question?</p>","","","ans>gmet"],
+["Practice","Build the test set","<p>Mix real questions with synthetic ones generated from your documents. Tools like Ragas can generate varied question types, but review samples by hand.</p>","Good context plus low faithfulness means the model drifted. Bad context means retrieval failed.","q rmet gmet",""]],
+q:["The context is right, but the answer adds facts that aren't in it. Which metric drops?",["Faithfulness","Context recall","Context precision"],"Faithfulness measures whether the answer sticks to the retrieved evidence."]},
+{id:"agent-evals",t:"Evaluating Agents",min:10,sub:"Name the ways agents fail, then count them.",
+n:[N("run",90,200,"Agent run"),N("pf",320,70,"Planning failures","bad tool or parameters"),N("gf",320,160,"Goal failures","wrong goal or limits"),N("tf",320,250,"Tool failures","errors or bad output"),N("ef",320,340,"Efficiency","steps · cost · time"),N("rate",610,200,"Failure rates")],
+learn:["Planning failures","Goal and constraint failures","Tool failures","Efficiency: steps, cost and time"],
+s:[["Problem","More autonomy, more ways to fail","<p>Every extra step an agent takes is another place it can go wrong, and failures compound.</p>","","run",""],
+["Concept","Planning failures","<p>Calling a tool that doesn't exist, calling a real tool with the wrong parameters, or the right parameters with wrong values (100 instead of 120).</p>","","","run>pf"],
+["Concept","Goal failures","<p>The plan doesn't achieve the goal or breaks a constraint: the wrong city, over budget, or too late to be useful.</p>","","","run>gf"],
+["Concept","Tool failures","<p>The tool itself errors or returns wrong results. Test each tool on its own, outside the agent.</p>","","","run>tf"],
+["Concept","Efficiency","<p>The same result in 40 steps instead of 5, or at 10 times the cost. Track steps, time and cost per task against a baseline.</p>","","","run>ef"],
+["Practice","Count each failure mode","<p>Build a task set, log every run, and report how often each failure happens. Fix the most frequent one first.</p>","Evaluating an agent means naming its failure modes and counting them.","","pf>rate gf>rate tf>rate ef>rate"]],
+q:["An agent calls lbs_to_kg with two arguments when it takes one. What kind of failure is it?",["Planning failure: valid tool, invalid parameters","Goal failure","Efficiency failure"],"The tool exists, but the call doesn't match its schema."]},
+{id:"model-select",t:"Choosing a Model",min:10,sub:"Build a private leaderboard for your use case.",
+n:[N("need",105,200,"Requirements","quality · cost · privacy"),N("bvb",290,90,"API or self-host?"),N("bench",290,310,"Public benchmarks","weed out the weak"),N("private",480,200,"Your eval set","real tasks"),N("pick",635,200,"Pick + monitor")],
+learn:["Listing hard requirements","Model APIs versus self-hosting","What public benchmarks can and can't tell you","Deciding on your own data"],
+s:[["Problem","Hundreds of models, one decision","<p>New models appear every week, each claiming to be the best. You need a repeatable way to choose.</p>","","need",""],
+["Concept","List hard requirements","<p>What the model must do (domain, languages, instruction following, structured output) and the limits it must fit (cost, latency, data rules).</p>","","need",""],
+["Concept","API or self-host","<p>APIs give the strongest models with no infrastructure, but your data leaves your network and you have less control. Self-hosting gives privacy and control at the price of running GPUs. Compare privacy, licence, performance, features, control and cost.</p>","","","need>bvb"],
+["Concept","Benchmarks only filter","<p>Public leaderboards weed out weak models but won't find the best one for your task. Many benchmark questions have also leaked into training data.</p>","","","need>bench"],
+["Practice","Decide on your own data","<p>Run your shortlist on your eval set, weigh quality against cost and latency, and keep monitoring after you switch. A model update can help one app and hurt another.</p>","Choosing a model means building a private leaderboard for your use case.","","bvb>private bench>private private>pick"]],
+q:["Model A tops a public leaderboard. What next?",["Test it on your own eval set before choosing","Switch to it immediately","Skip evals because it's ranked first"],"Public rankings rarely match your specific task and data."]},
+{id:"lora",t:"Finetuning with LoRA",min:11,sub:"Adapt a big model on a small GPU.",
+n:[N("base",100,200,"Base model","frozen weights"),N("full",320,90,"Full finetune","update everything"),N("lora",320,310,"LoRA adapter","small trainable matrices"),N("mem",560,90,"Memory","7B ≈ 56 GB+"),N("small",560,310,"Adapters","one per task")],
+learn:["Why full finetuning needs so much memory","Parameter-efficient finetuning","LoRA and QLoRA","Serving and merging adapters"],
+s:[["Problem","It doesn't fit on your GPU","<p>You want to finetune a 7B model, but your GPU has 24 GB and the job needs far more.</p>","","base full",""],
+["Concept","Why full finetuning is heavy","<p>You store the weights plus gradients and optimizer states for every parameter. A 7B model in 16-bit needs about 14 GB for weights and roughly 42 GB more with Adam, about 56 GB before activations.</p>","","","base>full full>mem"],
+["Concept","Train a small add-on instead","<p>Parameter-efficient finetuning (PEFT) freezes the model and trains a few extra parameters. LoRA adds small low-rank matrices next to existing layers.</p>","","","base>lora"],
+["Concept","QLoRA goes further","<p>Load the frozen base model in 4-bit and train LoRA on top, so much larger models fit on a single GPU.</p>","","lora",""],
+["Practice","Adapters are modular","<p>One base model can serve many adapters, one per task or customer, and adapters can be merged into the model or with each other.</p>","Train the few, freeze the many.","","lora>small"]],
+q:["Main reason LoRA is popular?",["It trains a tiny fraction of the parameters, cutting memory and cost","It makes the model bigger","It removes the need for training data"],"Fewer trainable parameters means far less memory for gradients and optimizer states."]},
+{id:"dataset",t:"Dataset Engineering",min:11,sub:"Quality first, then coverage, then quantity.",
+n:[N("goal",95,200,"Target behaviour"),N("curate",280,90,"Curate","quality + coverage"),N("synth",280,310,"Synthesize","AI-made + verified"),N("process",470,200,"Process","dedupe · filter · format"),N("set",635,200,"Training set")],
+learn:["Designing data from the behaviour you want","Quality versus quantity","Synthetic data and verification","Deduplicating, filtering and formatting"],
+s:[["Problem","Finetuning is easy; data is hard","<p>Frameworks run the training for you. What they can't do is decide what examples will teach the behaviour you want.</p>","","goal",""],
+["Concept","Start from behaviour","<p>Decide exactly what the model should do, then design examples that show it. Instruction data is (instruction, answer) pairs, sometimes with a system field.</p>","","goal",""],
+["Concept","Quality beats quantity","<p>A small set of excellent examples can beat a huge noisy one. One well-known study got strong results finetuning a 65B model on just 1,000 curated examples. Cover the variety of real inputs too.</p>","","","goal>curate"],
+["Concept","Synthetic data, verified","<p>Strong models can generate or expand examples, but check them like any AI output. Models trained on unchecked generated data get worse.</p>","","","goal>synth"],
+["Practice","Process before training","<p>Remove duplicates, remove overlap with your test set, filter bad samples, and format everything with the exact chat template of the model you're finetuning.</p>","You can automate generating data. You can't automate deciding what data you need.","","curate>process synth>process process>set"]],
+q:["Using the wrong chat template during finetuning usually causes...",["Worse model behaviour","Faster training","No effect"],"Models expect their own template; mismatches quietly degrade results."]},
+{id:"alignment",t:"Preference Alignment: RLHF & DPO",min:10,sub:"Teach the model which answers people prefer.",
+n:[N("prompt",90,200,"Prompt"),N("pair",280,200,"Answer pair","chosen vs rejected"),N("rm",470,90,"Reward model","RLHF"),N("dpo",470,310,"DPO","direct loss"),N("aligned",635,200,"Aligned model")],
+learn:["Preference datasets","How RLHF works","How DPO simplifies it","The sycophancy trap"],
+s:[["Problem","Correct but unhelpful","<p>After supervised finetuning the model follows instructions, but its answers can still be verbose, off-tone or unsafe.</p>","","prompt",""],
+["Concept","Preference data","<p>For each prompt, collect a preferred (chosen) answer and a worse (rejected) one, from people or a strong judge model.</p>","","","prompt>pair"],
+["Concept","RLHF","<p>Train a reward model to score answers, then use reinforcement learning (such as PPO) to push the model toward high scores. Powerful, but complex and unstable.</p>","","","pair>rm rm>aligned"],
+["Concept","DPO","<p>Direct Preference Optimization skips the reward model and the RL loop. A simple loss raises the chance of chosen answers and lowers rejected ones while staying close to the original model, controlled by a beta value often around 0.1.</p>","","","pair>dpo dpo>aligned"],
+["Pitfall","Preference isn't truth","<p>Optimizing for what people like can produce sycophancy: telling users what they want to hear. Keep factual evals next to preference metrics.</p>","Supervised finetuning teaches the format; preference tuning teaches the taste.","aligned",""]],
+q:["Main practical advantage of DPO over RLHF?",["No separate reward model or RL loop, so it's simpler and more stable","It needs no data","It makes the model larger"],"DPO turns preference learning into one straightforward training loss."]},
+{id:"inference-metrics",t:"Inference Metrics",min:9,sub:"TTFT, TPOT and throughput: what users feel and what you pay.",
+n:[N("send",85,200,"Request sent"),N("prefill",270,100,"Prefill","reads the prompt"),N("decode",460,100,"Decode","one token at a time"),N("first",270,300,"TTFT","time to first token"),N("per",460,300,"TPOT","time per output token"),N("total",630,200,"Total latency")],
+learn:["Prefill and time to first token","Decoding and time per output token","How total latency adds up","Throughput and cost"],
+s:[["Problem","'It's slow' means different things","<p>Users might be waiting for the first word, or watching words arrive slowly. Each has a different cause and a different fix.</p>","","send",""],
+["Concept","Prefill sets TTFT","<p>The model first processes the whole prompt in parallel. Longer prompts mean a longer wait before the first token. Chat needs this to be near-instant; a document summary can wait.</p>","","","send>prefill prefill>first"],
+["Concept","Decode sets TPOT","<p>Then tokens come out one at a time. At 100 ms each, 1,000 tokens take 100 seconds. For streaming, 6–8 tokens a second is already faster than most people read.</p>","","","prefill>decode decode>per"],
+["Concept","Total = TTFT + TPOT × tokens","<p>Two systems with the same total can feel very different depending on the split, and output length usually matters more than input length.</p>","","","first>total per>total"],
+["Practice","Throughput is cost","<p>Throughput (tokens or requests per second per GPU) sets your cost. Raising it usually raises latency, so decide which matters more for each workload.</p>","Measure TTFT and TPOT separately: users feel the first, and you pay for the second.","total",""]],
+q:["A chatbot feels laggy before anything appears on screen. Which metric?",["TTFT","TPOT","Throughput"],"Time to first token is the wait before anything shows up."]},
+{id:"inference-opt",t:"Making Inference Fast",min:11,sub:"Quantize, cache, batch and parallelize.",
+n:[N("model",90,200,"Model"),N("quant",290,70,"Quantization","fewer bits per weight"),N("kv",290,160,"KV cache","reuse past attention"),N("batch",290,250,"Batching","continuous"),N("spec",290,340,"Speculative decoding","draft + verify"),N("server",580,200,"Serving engine","e.g. vLLM")],
+learn:["Quantization","The KV cache","Continuous batching","Speculative decoding and serving engines"],
+s:[["Problem","Your GPU bill is huge","<p>The model works, but serving it is slow and expensive. Most of the fixes don't touch quality.</p>","","model",""],
+["Concept","Quantization","<p>Store weights in 8 or 4 bits instead of 16: smaller and faster, with little quality loss. Post-training methods (GGUF, GPTQ, AWQ) need no retraining; quantization-aware training adapts the model to low precision.</p>","","","model>quant"],
+["Concept","KV cache","<p>While generating, the model reuses attention data from earlier tokens instead of recomputing it. It's essential for long contexts, but it uses a lot of GPU memory.</p>","","","model>kv"],
+["Concept","Continuous batching","<p>Instead of waiting for a whole batch to finish, new requests join as soon as a slot frees up. That's a big throughput gain.</p>","","","model>batch"],
+["Concept","Speculative decoding","<p>A small draft model guesses several tokens and the big model checks them in one pass, keeping the matching ones. Both must share a tokenizer, and a good draft can give several times the speed.</p>","","","model>spec"],
+["Practice","Use a serving engine","<p>Engines like vLLM bundle these techniques. Tensor parallelism splits a big model across GPUs, and replicas handle more traffic.</p>","Quantization, attention and KV-cache tricks, batching and parallelism give the biggest wins.","","quant>server kv>server batch>server spec>server"]],
+q:["Which technique has a small model propose tokens that the big model verifies?",["Speculative decoding","Quantization","Continuous batching"],"The draft model guesses; the large model checks several guesses at once."]},
+{id:"deploy",t:"Deploying LLM Services",min:10,sub:"Real-time, async or batch; one service or several.",
+n:[N("client",85,200,"Client"),N("rt",285,80,"Real-time API","answer in seconds"),N("async",285,200,"Async queue","answer later"),N("batch",285,320,"Batch job","cheapest per item"),N("biz",480,200,"Business service","CPU: logic, RAG"),N("llm",640,200,"LLM service","GPU, autoscaled")],
+learn:["Online real-time inference","Asynchronous inference","Offline batch jobs","Separating logic from the model, and autoscaling"],
+s:[["Problem","Not every request needs an instant answer","<p>Chat needs answers in seconds. Tagging a million tickets doesn't. Serving both the same way wastes money.</p>","","client",""],
+["Concept","Online real-time","<p>A REST or gRPC endpoint answers while the user waits. Chat needs this, and it's the most expensive to keep ready.</p>","","","client>rt rt>biz"],
+["Concept","Asynchronous","<p>Requests go into a queue and results come back later by callback or polling. Good for long jobs and traffic spikes.</p>","","","client>async async>biz"],
+["Concept","Offline batch","<p>Process large sets on a schedule, such as tagging every ticket overnight. Cheapest per item, but results are delayed.</p>","","","client>batch batch>biz"],
+["Concept","Split business logic from the model","<p>In one combined service, the GPU sits idle while CPU code runs. Separate services let CPU logic and the GPU model scale on their own.</p>","","","biz>llm"],
+["Practice","Autoscale with limits","<p>Scale replicas with load, with a minimum, a maximum as a cost cap, and a cooldown so the service doesn't flap up and down.</p>","Choose the deployment type from latency, throughput and how fresh results must be.","llm",""]],
+q:["You need to tag 2 million support tickets by tomorrow morning. Which deployment type?",["Offline batch","Online real-time","Streaming chat"],"Delayed results are fine here, so batch is cheapest."]},
+{id:"llmops",t:"LLMOps: CI/CD for AI",min:10,sub:"DevOps habits, plus prompts, data and models.",
+n:[N("code",95,90,"Code + prompts"),N("data",95,310,"Data + models"),N("ci",290,200,"CI","lint · tests · evals"),N("cd",475,90,"CD","deploy"),N("ct",475,310,"CT","retrain on new data"),N("mon",640,200,"Monitor","prompts · alerts")],
+learn:["Versioning code, prompts, data and models","CI with eval gates","Continuous delivery and training","Prompt monitoring and alerting"],
+s:[["Problem","Who changed the prompt?","<p>Quality dropped last Tuesday. Nobody knows which prompt, dataset or model version was live at the time.</p>","","code",""],
+["Concept","Version everything","<p>Code, prompts, datasets, models and configs all get versions, so any result can be reproduced.</p>","","code data",""],
+["Concept","Continuous integration","<p>Every change runs linting, unit tests and an eval suite. Non-deterministic outputs are tested against thresholds, not exact matches.</p>","","","code>ci data>ci"],
+["Concept","Continuous delivery and training","<p>Deploy through automated pipelines. Continuous training retrains or re-indexes when new data arrives.</p>","","","ci>cd ci>ct"],
+["Practice","Monitor prompts and alert","<p>Log every prompt and response with latency and cost. Alert on quality drops, cost spikes and shifts in what users send.</p>","LLMOps is MLOps plus prompt management, human feedback and guardrails.","","cd>mon ct>mon"]],
+q:["A prompt change ships and quality drops silently. What would have caught it?",["An eval suite in CI that gates deployment","A bigger model","Reading logs after release"],"Gating deploys on evals catches regressions before users do."]},
+{id:"architecture",t:"Grow an AI System Step by Step",min:13,sub:"Start with one model call and add parts only when needed.",
+n:[N("q",80,200,"Query"),N("ctx",235,80,"Context","RAG · tools"),N("guard",235,320,"Guardrails","input + output"),N("route",400,200,"Router + gateway"),N("cache",565,80,"Cache","exact · semantic"),N("model",565,320,"Model(s)")],
+learn:["Starting from the simplest system","Context, guardrails, routing and caching","Adding agent patterns last","Why every part needs monitoring"],
+s:[["Problem","Where do I start?","<p>Start with the simplest thing that works: query in, model call, response out. Then add parts one at a time.</p>","","q model",""],
+["Concept","Step 1: enhance context","<p>Add retrieval and tools so the model has the information it needs. It's the foundation-model version of feature engineering.</p>","","","q>ctx ctx>route"],
+["Concept","Step 2: guardrails","<p>Input guards catch personal data, injection and out-of-scope requests. Output guards check format, safety and facts, with a fallback or human handoff.</p>","","","q>guard guard>route"],
+["Concept","Step 3: router and gateway","<p>An intent classifier sends each query to the right model or flow. A gateway gives one interface to many models, with access control, fallbacks and cost tracking.</p>","","","route>model"],
+["Concept","Step 4: caches","<p>An exact cache answers identical requests. A semantic cache reuses answers for similar ones, which saves more but risks returning a wrong match.</p>","","","route>cache"],
+["Practice","Step 5: agents, plus monitoring","<p>Add loops and write actions last. Every component you add needs metrics and traces, because each one brings new ways to fail.</p>","Each component makes the system more capable and more complex. Add one only when it solves a measured problem.","","route>model"]],
+q:["Which step usually comes first when growing an AI system?",["Enhancing context with retrieval and tools","Semantic caching","Multi-agent orchestration"],"Most quality gains come from giving the model the right context."]},
+{id:"feedback",t:"User Feedback & the Data Flywheel",min:10,sub:"Users tell you what's wrong in many ways.",
+n:[N("user",85,200,"User"),N("exp",280,90,"Explicit","thumbs · ratings"),N("imp",280,310,"Implicit","edits · regenerate · stop"),N("log",470,200,"Feedback store"),N("improve",640,200,"Improve","evals · data")],
+learn:["Explicit feedback","Implicit signals in conversation","When and how to ask","Biases in feedback"],
+s:[["Problem","Users rarely click thumbs-down","<p>Explicit ratings are sparse, yet users signal quality constantly through how they talk to the product.</p>","","user",""],
+["Concept","Explicit feedback","<p>Thumbs, stars, 'did this solve your problem?'. Easy to read, but few users give it, and those who do aren't typical.</p>","","","user>exp"],
+["Concept","Implicit signals","<p>Rephrasing, correcting the model ('no, I meant…'), regenerating, stopping early, editing or copying the output all tell you something, and so do complaints and abrupt topic changes.</p>","","","user>imp"],
+["Concept","Design when to ask","<p>Ask at natural moments: after a task ends, when the model is unsure, or by showing two answers to pick from. Don't interrupt the flow.</p>","","","exp>log imp>log"],
+["Pitfall","Feedback has biases","<p>Optimizing blindly for approval creates feedback loops and sycophancy. Combine feedback with evals and human review.</p>","Collect feedback by design and use it with judgment. It powers the data flywheel.","","log>improve"]],
+q:["A user regenerates an answer three times. That's...",["An implicit negative signal","Explicit positive feedback","No signal at all"],"Regenerating suggests the earlier answers weren't good enough."]},
+{id:"fti",t:"Design an LLM Twin (FTI Pipelines)",min:14,sub:"Feature, training and inference pipelines, end to end.",
+n:[N("src",100,90,"Raw data","posts · code · articles"),N("feat",290,90,"Feature pipeline","clean · chunk · embed"),N("store",470,90,"Feature store","vectors + datasets"),N("train",470,310,"Training pipeline","SFT · DPO · eval"),N("reg",280,310,"Model registry"),N("infer",625,200,"Inference pipeline","RAG + LLM API")],
+learn:["The feature pipeline","The training pipeline","The inference pipeline","Why splitting into three makes systems maintainable"],
+s:[["Problem","An AI that writes like you","<p>The goal: a model that drafts posts in your voice, grounded in your own past writing and code.</p>","","src",""],
+["Concept","Feature pipeline","<p>Collects raw data, cleans, chunks and embeds it into a vector DB, and builds instruction datasets. It runs automatically on new data.</p>","","","src>feat feat>store"],
+["Concept","Training pipeline","<p>Finetunes the model on those datasets (SFT, then DPO), evaluates it, and stores approved versions in a model registry.</p>","","","store>train train>reg"],
+["Concept","Inference pipeline","<p>Takes a request, retrieves context from the vector DB, calls the deployed model, and returns the answer with monitoring.</p>","","","store>infer reg>infer"],
+["Practice","Why three pipelines","<p>Each has a clear input and output, runs on its own hardware and schedule, and can be owned by different people. That's what keeps the system maintainable.</p>","Any ML system can be split into feature, training and inference pipelines that talk through shared storage.","feat train infer",""]],
+q:["In the FTI design, how do the pipelines communicate?",["Through shared storage, such as a feature store and model registry","By calling each other's functions directly","They don't need to communicate"],"Shared storage keeps each pipeline independent."]}];
+NEWL.forEach(l=>BY[l.id]=l);
+{const ins=(id,at,st)=>BY[id].s.splice(at,0,st);
+BY.sampling.s[3][1]="Top-k and top-p trim the tail";
+BY.sampling.s[3][2]="<p>Top-k keeps only the k most likely tokens. Top-p keeps the smallest set whose probabilities add up to p (say 0.9). Both cut off the long tail of unlikely tokens.</p>";
+ins("sampling",5,["Concept","Spend more compute at answer time","<p>Generate several answers and keep the best-scoring one, or the answer most of them agree on (self-consistency). It costs more per question but often helps on hard ones.</p>","","pick",""]);
+ins("prompting",4,["Concept","Break big tasks into steps","<p>Split a complex job into a chain of simpler prompts: classify the request first, then answer it with a prompt made for that type. Each step is easier to test and debug.</p>","","","task>model"]);
+ins("prompting",5,["Concept","Give the model time to think","<p>Asking for step-by-step reasoning before the final answer (chain of thought) often improves accuracy on reasoning tasks, at the cost of more tokens.</p>","","model",""]);
+ins("rag",1,["Concept","Three pipelines","<p>Ingestion runs ahead of time: clean, chunk, embed and store the documents. Retrieval finds the relevant chunks for each question. Generation writes the answer from them.</p>","","kb",""]);
+ins("rag",3,["Concept","Keyword search is a strong baseline","<p>Term-based search like BM25 is cheap and hard to beat on exact terms, while embedding search wins on meaning. Many teams start with keywords and add vectors.</p>","","ret kb",""]);
+ins("tools",2,["Concept","Three kinds of tools","<p>Knowledge tools fetch context (search, retrieval, SQL). Capability tools extend the model (calculator, code runner). Action tools change things (send email, update a record). The first two only read; action tools write, so they need the most care.</p>","","llm app",""]);
+BY.evals.t="Building an Eval Pipeline";
+ins("evals",1,["Concept","Define good and bad first","<p>Write an evaluation guideline: what a good answer looks like, what the app must never do, and which inputs are out of scope. A correct answer isn't always a good one: 'you're not a fit for this job' may be true but is useless without reasons and next steps.</p>","The hardest part of evaluation is deciding what good means.","app",""]);
+ins("evals",3,["Concept","Evaluate each component","<p>Score retrieval, tool calls and the final answer separately so you know which part broke. Log every variable: data, rubric, judge prompt and settings.</p>","","app out",""]);
+ins("guardrails",1,["Concept","Know the attacks","<p>Jailbreaks try to get around safety rules. Prompt injection hides instructions in user input or in content the model reads. Prompt extraction tries to reveal your system prompt, and data extraction tries to pull out private or training data.</p>","","user doc",""]);
+BY.guardrails.s.push(["Practice","Measure both sides","<p>Track the violation rate (attacks that succeed) and the false refusal rate (safe requests wrongly refused). A system that refuses everything is safe and useless.</p>","Red-team regularly with known attack sets, and defend at the model, prompt and system level.","in out",""]);
+ins("finetune",4,["Pitfall","Reasons not to finetune","<p>It can make the model worse at tasks you didn't train on, it needs good data up front, and every new base model means doing it again. Try prompting and RAG first.</p>","","f",""]);
+BY.cost.s[1][2]="<p>An exact cache returns a stored answer for an identical request. A semantic cache reuses answers for similar requests, which saves more but risks wrong matches. Prompt caching cuts the cost of a long repeated prefix, like a big system prompt.</p>";
+const R={"ai-stack":["AI Engineering, ch. 1"],"what-llm":["AI Engineering, ch. 1–2"],"how-trained":["AI Engineering, ch. 2","LLM Engineer's Handbook, ch. 5–6"],"tokens":["AI Engineering, ch. 2 & 5"],"sampling":["AI Engineering, ch. 2"],"prompting":["AI Engineering, ch. 5","Course: ChatGPT Prompt Engineering for Developers","Course: Prompt Engineering with Llama 2 & 3"],"api":["AI Engineering, ch. 2 & 9"],"structured":["AI Engineering, ch. 2"],"plan-app":["AI Engineering, ch. 1"],
+"data-prep":["LLM Engineer's Handbook, ch. 3","Course: Preprocessing Unstructured Data for LLM Applications","Course: Knowledge Graphs for RAG"],"embeddings":["AI Engineering, ch. 3 & 6","LLM Engineer's Handbook, ch. 4","Course: Vector Databases: from Embeddings to Applications"],"vectordb":["LLM Engineer's Handbook, ch. 4","Course: Vector Databases: from Embeddings to Applications"],"rag":["AI Engineering, ch. 6","LLM Engineer's Handbook, ch. 4","Course: Building and Evaluating Advanced RAG"],"chunking":["AI Engineering, ch. 6","LLM Engineer's Handbook, ch. 4"],"advanced-rag":["LLM Engineer's Handbook, ch. 4 & 9","AI Engineering, ch. 6","Course: Building and Evaluating Advanced RAG","Course: Building Agentic RAG with LlamaIndex"],"memory":["AI Engineering, ch. 6"],"tools":["AI Engineering, ch. 6","Course: Functions, Tools and Agents with LangChain"],"agents":["AI Engineering, ch. 6","Course: AI Agents in LangGraph"],"planning":["AI Engineering, ch. 6","Course: AI Agents in LangGraph"],"state-graphs":["Course: AI Agents in LangGraph","Course: LangChain for LLM Application Development"],"mcp":["Course: Agentic AI"],"multiagent":["AI Engineering, ch. 6","Course: Multi AI Agent Systems with crewAI"],
+"eval-methods":["AI Engineering, ch. 3"],"evals":["AI Engineering, ch. 4","Course: Evaluating and Debugging Generative AI"],"rag-evals":["LLM Engineer's Handbook, ch. 7","AI Engineering, ch. 6","Course: Building and Evaluating Advanced RAG"],"agent-evals":["AI Engineering, ch. 6"],"model-select":["AI Engineering, ch. 4"],"guardrails":["AI Engineering, ch. 5 & 10"],"finetune":["AI Engineering, ch. 7","Course: Finetuning Large Language Models"],"lora":["AI Engineering, ch. 7","LLM Engineer's Handbook, ch. 5","Course: Finetuning Large Language Models"],"dataset":["AI Engineering, ch. 8","LLM Engineer's Handbook, ch. 5"],"alignment":["LLM Engineer's Handbook, ch. 6","AI Engineering, ch. 2"],"inference-metrics":["AI Engineering, ch. 9"],"inference-opt":["AI Engineering, ch. 9","LLM Engineer's Handbook, ch. 8","Course: Efficiently Serving LLMs","Course: Quantization Fundamentals with Hugging Face"],"cost":["AI Engineering, ch. 9–10"],"deploy":["LLM Engineer's Handbook, ch. 10","Course: Efficiently Serving LLMs"],"observability":["AI Engineering, ch. 10","LLM Engineer's Handbook, ch. 11"],"llmops":["LLM Engineer's Handbook, ch. 11 & appendix","Course: LLMOps","Course: Automated Testing for LLMOps"],
+"architecture":["AI Engineering, ch. 10"],"feedback":["AI Engineering, ch. 10"],"fti":["LLM Engineer's Handbook, ch. 1 (the whole book builds this)"],"design-support":["AI Engineering, ch. 10"],"ship":["AI Engineering, ch. 1 & 10"]};
+Object.keys(R).forEach(k=>BY[k].refs=R[k]);}
+const LV=[
+{id:"easy",name:"Easy",title:"Foundations",c:"var(--e)",blurb:"What AI engineering is, how LLMs work and how to use them from code.",ls:"ai-stack what-llm how-trained tokens sampling prompting api structured plan-app"},
+{id:"medium",name:"Medium",title:"Building",c:"var(--m)",blurb:"Give models data, knowledge, memory, tools and the ability to act.",ls:"data-prep embeddings vectordb rag chunking advanced-rag memory tools agents planning state-graphs multiagent mcp"},
+{id:"adv",name:"Advanced",title:"Production",c:"var(--a)",blurb:"Evaluate, secure, adapt, speed up and operate AI systems.",ls:"eval-methods evals rag-evals agent-evals model-select guardrails finetune lora dataset alignment inference-metrics inference-opt cost deploy observability llmops"},
+{id:"cap",name:"AI Engineer",title:"Capstone",c:"var(--c)",blurb:"Design whole systems and ship them like a professional.",ls:"architecture feedback fti design-support ship"}].map(lv=>({...lv,ls:lv.ls.split(" ").map(i=>BY[i])}));
+
+const ALL=[];LV.forEach(lv=>lv.ls.forEach((l,i)=>{l.lv=lv;l.i=i;ALL.push(l)}));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let st={done:{},seen:{},quiz:{},last:null,name:""};
+try{const v=JSON.parse(localStorage.getItem("aiep")||"{}");if(v&&typeof v==="object")Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem("aiep",JSON.stringify(st))}catch(e){}};
+const nDone=()=>ALL.filter(l=>st.done[l.id]).length;
+let cur=null,si=0,seen=new Set();
+
+const IC={
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.5c3 0 5.5 2 5.5 5"/>',
+chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+model:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M12 8.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
+tool:'<path d="M14.5 4a5 5 0 0 0-4.3 7.2L4 17.4V20h2.6l6.2-6.2A5 5 0 0 0 20 9.5l-3 .8-2.3-2.3.8-3z"/>',
+shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+chart:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',
+queue:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+loop:'<path d="M4 12a8 8 0 0 1 14-5.3M20 3v5h-5M20 12a8 8 0 0 1-14 5.3M4 21v-5h5"/>',
+flag:'<path d="M5 21V4M5 4h12l-2.5 4 2.5 4H5"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+text:'<path d="M4 6h16M4 12h10M4 18h13"/>',
+branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M8 6c6 0 4 6 8 6"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.5 3.5 0 0 0 7 18z"/>',
+gpu:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 10h3M15 14h3"/>',
+money:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.5M12 6v2M12 16v2"/>',
+rocket:'<path d="M5 19l1-4 9-9c2-2 5-2 5-2s0 3-2 5l-9 9z"/><path d="M14 7l3 3M5 19l-1 1"/>',
+spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+dots:'<circle cx="6" cy="8" r="1.6"/><circle cx="11" cy="5" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="19" cy="11" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="13" cy="11" r="1.6"/>',
+temp:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const ICR=[[/human|review|people|crew/,"people"],[/\b(user|customer|you|client)\b/,"user"],[/question|query|prompt|request|task|need|goal|your text|problem/,"chat"],
+[/guard|valid|check|shield|safety/,"shield"],[/cache|quant|speculative|batch|kv /,"bolt"],[/monitor|trace|log\b|logs|observ|span/,"eye"],[/temperature/,"temp"],
+[/score|metric|rate|eval|grade|judge|precision|bill|cost|latency|ttft|tpot|throughput|similarity|comparison|efficiency|failures/,"chart"],
+[/queue|async/,"queue"],[/router|gateway|orchestrator|plan\b|plan |split|pref|pair|chunker/,"branch"],[/memory|context|window|short-term|long-term|internal|state|registry/,"layers"],
+[/retriev|search|hybrid|retriever/,"search"],[/filter|top-p|re-rank|reranker|re-ranker|post-/,"filter"],[/loop|reflect|repeat|observe/,"loop"],
+[/embed|vector space|space/,"dots"],[/db|database|store|knowledge|warehouse|kb|set\b|training set/,"db"],[/doc|pdf|source|content|raw|article|example|chunk|answer|output|text|data/,"doc"],
+[/token|ids|tokenizer/,"text"],[/tool|act\b|execute|crawl|collector|code/,"tool"],[/gpu|memory|7b/,"gpu"],[/api|serv|engine|endpoint|service|cloud|ci\b|cd\b|ct\b/,"cloud"],
+[/ship|deploy|launch/,"rocket"],[/done|result|stop|product|pick|flag|ready/,"flag"],[/model|llm|weights|aligned|sft|lora|adapter|pre-training|reason|dpo|rlhf/,"model"],[/clock|time/,"clock"]];
+const iconFor=n=>{const s=(n[0]+" "+n[3]+" "+n[4]).toLowerCase();for(const[r,i]of ICR)if(r.test(s))return i;return"spark"};
+
+function diagram(l,k){
+  const m={};l.n.forEach(n=>m[n[0]]=n);
+  const s=l.s[k];
+  const all=new Set();l.s.forEach(x=>x[5].split(" ").filter(Boolean).forEach(e=>all.add(e)));
+  const fl=s?s[5].split(" ").filter(Boolean):[];
+  const on=new Set(s?s[4].split(" ").filter(Boolean):l.n.map(n=>n[0]));
+  fl.forEach(f=>f.split(/[>~^]/).forEach(x=>on.add(x)));
+  const d=e=>{const[a,b]=e.split(/[>~^]/),A=m[a],B=m[b];if(!A||!B)return"";
+    if(e.includes(">"))return`M${A[1]} ${A[2]}L${B[1]} ${B[2]}`;
+    const kk=e.includes("~")?95:-95,dx=B[1]-A[1],dy=B[2]-A[2],L=Math.hypot(dx,dy)||1,mx=(A[1]+B[1])/2-dy/L*kk,my=(A[2]+B[2])/2+dx/L*kk;
+    return`M${A[1]} ${A[2]}Q${mx.toFixed(1)} ${my.toFixed(1)} ${B[1]} ${B[2]}`};
+  let ed="",pk="";[...all].forEach((e,i)=>{const a=fl.includes(e);ed+=`<path id="p${i}" class="e${a?" on":""}" d="${d(e)}"/>`;
+    if(a&&!RM)for(let j=0;j<3;j++)pk+=`<g><circle class="pk" r="6"/><circle class="pk2" r="2.5"/><animateMotion dur="1.8s" begin="${(j*.6).toFixed(1)}s" repeatCount="indefinite" rotate="auto"><mpath href="#p${i}"/></animateMotion></g>`});
+  const box={};
+  const nd=l.n.map((n,ix)=>{const[id,x,y,t,sb]=n,w=Math.max(118,t.length*8.2+28,sb.length*6.7+24),h=sb?52:42,a=on.has(id),x0=x-w/2,y0=y-h/2;box[id]=[x0,y0,w,h];
+    const ic=IC[iconFor(n)];
+    return`<g class="n ${a?"on":"off"}" style="--d:${(ix*.06).toFixed(2)}s"><ellipse cx="${x}" cy="${y+h/2+12}" rx="${w/2+6}" ry="9" fill="#000" opacity=".07"/><g class="lift">${a?`<rect class="ring" x="${x0}" y="${y0}" width="${w}" height="${h}" rx="11"/>`:""}<rect class="b1" x="${x0}" y="${y0+8}" width="${w}" height="${h}" rx="11"/><rect class="t1" x="${x0}" y="${y0}" width="${w}" height="${h}" rx="11"/><path class="sh" d="M${x0+11} ${y0+2.5}H${x0+w-11}"/><text x="${x}" y="${sb?y-3:y+5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">${esc(t)}</text>${sb?`<text x="${x}" y="${y+15}" text-anchor="middle" font-size="11.5" fill="var(--mute)">${esc(sb)}</text>`:""}<g class="bdg" transform="translate(${x0+4} ${y0-6})"><circle r="15"/><g transform="translate(-9 -9) scale(.75)" class="ico">${ic}</g></g></g></g>`}).join("");
+  let co="";
+  const anchor=s?((s[4].split(" ").filter(Boolean)[0])||(fl[0]&&fl[0].split(/[>~^]/)[1])):null;
+  const label=s?s[1]:"Check yourself";
+  const B=box[anchor]||null;
+  if(label){const cw=Math.min(300,label.length*7.6+26),ch=28;let cx,cy,up=true;
+    if(B){cx=B[0]+B[2]/2;cy=B[1]-64;if(cy<4){cy=B[1]+B[3]+22;up=false}}else{cx=360;cy=14}
+    const lx=Math.max(6,Math.min(714-cw,cx-cw/2));
+    co=`<g class="co"><rect x="${lx}" y="${cy}" width="${cw}" height="${ch}" rx="9"/>${B?`<path d="${up?`M${cx-7} ${cy+ch}L${cx} ${cy+ch+8}L${cx+7} ${cy+ch}`:`M${cx-7} ${cy}L${cx} ${cy-8}L${cx+7} ${cy}`}"/>`:""}<text x="${lx+cw/2}" y="${cy+18.5}" text-anchor="middle">${esc(label.length>38?label.slice(0,36)+"…":label)}</text></g>`}
+  return`<svg viewBox="0 0 720 400" role="img" aria-label="Diagram: ${esc(l.t)}${s?" – "+esc(s[1]):""}"><defs><pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="var(--line)"/></pattern><radialGradient id="spot"><stop offset="0" stop-color="var(--lv)" stop-opacity=".16"/><stop offset="1" stop-color="var(--lv)" stop-opacity="0"/></radialGradient></defs><rect width="720" height="400" fill="url(#dt)"/>${B?`<ellipse class="spot" cx="${B[0]+B[2]/2}" cy="${B[1]+B[3]/2+6}" rx="${B[2]/2+70}" ry="70" fill="url(#spot)"/>`:""}${ed}${pk}${nd}${co}</svg>`;
+}
+
+function shuffled(l){const o=l.q[1].map((t,i)=>({t,i}));let h=0;for(const ch of l.id)h=(h*31+ch.charCodeAt(0))>>>0;for(let i=o.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o}
+
+function drawer(){
+  $("#dl").innerHTML=LV.map(lv=>`<div class="lvh"><span class="fo" style="background:${lv.c}"></span>${esc(lv.name)} · ${esc(lv.title)}<span class="ct">${lv.ls.filter(l=>st.done[l.id]).length}/${lv.ls.length}</span></div>`+lv.ls.map(l=>`<a class="dli${cur===l?" cur":""}" href="#${l.id}"><span class="tk${st.done[l.id]?" y":""}">${st.done[l.id]?"✓":""}</span>${esc(l.t)}${!st.done[l.id]&&(st.seen||{})[l.id]?`<em class="pg">${st.seen[l.id]+1}/${l.s.length+1}</em>`:""}</a>`).join("")).join("");
+  const cl=$(".dli.cur");if(cl)cl.scrollIntoView({block:"nearest"});
+  const d=nDone();$("#dpc").textContent=`${d} / ${ALL.length}`;$("#dct").textContent=`Course · ${ALL.length} lessons`;$("#dbar").style.width=d/ALL.length*100+"%";$("#pp").textContent=`${d} / ${ALL.length}`;
+}
+const wide=()=>matchMedia("(min-width:1100px)").matches;
+const openD=v=>{if(wide()){drawer();return}$("#drw").classList.toggle("show",v);$("#ov").classList.toggle("show",v);if(v)drawer()};
+
+function home(){
+  cur=null;const d=nDone(),nx=(st.last&&!st.done[st.last]&&ALL.find(l=>l.id===st.last))||ALL.find(l=>!st.done[l.id]);
+  const pts=[[95,345],[245,255],[395,190],[540,90]],
+  ms=LV.map((lv,i)=>{const[x,y]=pts[i],c=lv.ls.filter(l=>st.done[l.id]).length,full=c===lv.ls.length;
+    return`<g><ellipse cx="${x}" cy="${y+44}" rx="86" ry="12" fill="#000" opacity=".07"/><rect x="${x-78}" y="${y-22}" width="156" height="58" rx="13" fill="color-mix(in srgb,${lv.c} 70%,#1a140c)"/><rect x="${x-78}" y="${y-30}" width="156" height="58" rx="13" fill="${full?`color-mix(in srgb,${lv.c} 35%,var(--card))`:"var(--card)"}" stroke="${lv.c}" stroke-width="2"/><text x="${x}" y="${y-5}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="16" fill="var(--ink)">${esc(lv.name)}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="var(--mute)">${c}/${lv.ls.length} · ${esc(lv.title)}</text></g>`}).join("");
+  const path="M95 345 C170 345 170 255 245 255 S320 190 395 190 S470 90 540 90";
+  $("#app").innerHTML=`<div class="wrap"><section class="hero"><div><h1>Become an AI engineer, one step at a time</h1><p>Each lesson is a diagram you step through. Start with how LLMs work, build with data, RAG, memory and agents, then learn to evaluate, finetune, serve and operate them. The last stage is designing and shipping whole systems the way an AI engineer does.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="#${nx?nx.id:"graduate"}">${d?"Continue":"Start learning"} →</a><a class="btn" href="#graduate">Your progress</a></div><div class="hst"><div><b>${ALL.length}</b><span>lessons</span></div><div><b>4</b><span>levels</span></div><div><b>${d}</b><span>completed</span></div></div></div>
+  <div class="map card"><svg viewBox="0 0 640 420" role="img" aria-label="Journey from Easy to AI Engineer"><defs><pattern id="dh" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="var(--line)"/></pattern></defs><rect width="640" height="420" fill="url(#dh)"/><path id="jp" d="${path}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path d="${path}" fill="none" stroke="var(--pri2)" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="${(d/ALL.length).toFixed(3)} 1"/>${RM?"":`<circle r="7" fill="var(--c)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#jp"/></animateMotion></circle>`}${ms}<g transform="translate(540 28)"><path d="M0 4v-48" stroke="var(--ink)" stroke-width="2.5"/><path d="M0 -44h30l-8 9 8 9h-30z" fill="var(--c)"/></g><text x="590" y="400" text-anchor="end" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="var(--mute)">${d} of ${ALL.length} lessons done</text></svg></div></section>
+  <h2 class="sh">The path</h2><div class="lvs">${LV.map(lv=>`<div class="lc card" style="--lv:${lv.c}"><span class="tg">${esc(lv.name)}</span><h3>${esc(lv.title)}</h3><p>${esc(lv.blurb)}</p>${lv.ls.map(l=>`<a class="lr" href="#${l.id}"><span class="tk${st.done[l.id]?" y":""}">${st.done[l.id]?"✓":""}</span>${esc(l.t)}<em>${l.min}m</em></a>`).join("")}</div>`).join("")}</div>
+  <h2 class="sh">How each lesson works</h2><div class="how"><div class="card"><b>Step through it</b><p>Each step lights up one part of the system and explains it in plain English.</p></div><div class="card"><b>Keep the key idea</b><p>Every lesson leaves you with one rule you can use at work the next day.</p></div><div class="card"><b>Check yourself</b><p>Answer one real-world question to complete the lesson and move on.</p></div></div><p class="small" style="margin-top:22px">Lessons are written in plain English, drawing on <i>AI Engineering</i> by Chip Huyen, the <i>LLM Engineer's Handbook</i> by Paul Iusztin and Maxime Labonne, and free DeepLearning.AI courses. Each lesson points to the chapter to read next.</p></div>`;
+  drawer();
+}
+
+function lesson(l,k){
+  if(cur!==l){cur=l;si=0;const mx=(st.seen||{})[l.id]||0;seen=new Set(Array.from({length:mx+1},(_,i)=>i));st.last=l.id}
+  if(k!=null){si=k;seen.add(k)}
+  st.seen=st.seen||{};st.seen[l.id]=Math.max(st.seen[l.id]||0,si);if(si===l.s.length)st.done[l.id]=true;save();
+  const T=l.s.length+1,isQ=si===l.s.length,s=l.s[si],lv=l.lv,nx=ALL[ALL.indexOf(l)+1];
+  const stepName=i=>i===l.s.length?"Check":l.s[i][1];
+  let panel;
+  if(!isQ){panel=`<div class="ph"><span>Step ${si+1} / ${T}</span><span class="tag ${s[0]}">${s[0]}</span></div><h2>${esc(s[1])}</h2><div>${s[2]}</div>${s[3]?`<div class="key"><svg width="22" height="22" viewBox="0 0 22 22" style="flex:none"><circle cx="11" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 16h5M9.5 19h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>Key idea</b><p>${esc(s[3])}</p></div></div>`:""}`}
+  else{const done=(st.quiz||{})[l.id];panel=`<div class="ph"><span>Step ${T} / ${T}</span><span class="tag Check">Lesson complete ✓</span></div><p class="small" style="margin:0">Saved to your progress. Now test yourself:</p><h2>${esc(l.q[0])}</h2><div id="opts">${shuffled(l).map(o=>`<button class="opt${done&&o.i===0?" ok":""}" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div><div id="fbk">${done?`<div class="fb"><b>Correct.</b> ${esc(l.q[2])}</div>`:""}</div>`}
+  const back=`<button class="btn" id="bk" ${si===0?"disabled":""}>← Back</button>`;
+  const fwd=isQ?(nx?`<a class="btn p" href="#${nx.id}" id="fw">Next lesson <span>→</span></a>`:`<a class="btn p" href="#graduate" id="fw">Finish the path <span>→</span></a>`):`<button class="btn p" id="fw"><span>Next: ${esc(stepName(si+1))}</span><span>→</span></button>`;
+  $("#app").innerHTML=`<div class="wrap"><section class="les" style="--lv:${lv.c}"><div><div class="card mc"><div class="crumb">${esc(lv.name)} · ${esc(lv.title)} / Lesson ${l.i+1} of ${lv.ls.length}</div><div class="hr"><h1>${esc(l.t)}</h1><div class="bd"><span>${l.min} min</span><span class="lvb">${esc(lv.name)}</span><span>${T} steps</span></div></div><p class="lsub">${esc(l.sub)}</p><div class="stage" id="stage">${diagram(l,si)}<div class="sctl"><button class="ib" id="rp" aria-label="Replay this step (R)"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3.5 9a5.5 5.5 0 1 0 1.8-4.1M3.5 3v3.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></div>
+  <div class="card stp"><div class="h"><span>In this lesson</span><span>Step ${si+1} of ${T}</span></div><ol>${Array.from({length:T},(_,i)=>`<li><button class="${i===si?"cur":seen.has(i)?"vis":""}" data-s="${i}" aria-label="Step ${i+1}: ${esc(stepName(i))}">${i+1}${i===si?" "+esc(stepName(i)):""}</button></li>`).join("")}</ol></div></div>
+  <aside><div class="card pan">${panel}<div class="nav">${back}${fwd}</div><div class="hint"><kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> replay</div></div>
+  <div class="card lrn"><h3>You'll learn</h3><ul>${l.learn.map(x=>`<li><span class="tk${st.done[l.id]?" y":""}">${st.done[l.id]?"✓":""}</span>${esc(x)}</li>`).join("")}</ul></div>${l.refs?`<div class="card lrn ref"><h3>Go deeper</h3><ul>${l.refs.map(r=>r.startsWith("Course: ")?`<li><span class="rk">Free course</span><a href="https://www.deeplearning.ai/" target="_blank" rel="noopener">${esc(r.slice(8))}</a></li>`:`<li><span class="rk">Book</span>${esc(r)}</li>`).join("")}</ul></div>`:""}</aside></section></div>`;
+  $("#bk").onclick=()=>go(si-1);
+  if(!isQ)$("#fw").onclick=()=>go(si+1);
+  $("#rp").onclick=replay;
+  document.querySelectorAll(".stp [data-s]").forEach(b=>b.onclick=()=>go(+b.dataset.s));
+  if(isQ)document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(b.dataset.i==="0"){document.querySelectorAll(".opt").forEach(x=>x.classList.remove("no"));b.classList.add("ok");st.quiz=st.quiz||{};st.quiz[l.id]=true;st.done[l.id]=true;save();$("#fbk").innerHTML=`<div class="fb"><b>Correct.</b> ${esc(l.q[2])}</div>`;document.querySelectorAll(".lrn .tk").forEach(t=>{t.classList.add("y");t.textContent="✓"});drawer()}
+    else{b.classList.add("no");$("#fbk").innerHTML=`<div class="fb" style="background:#f6d6cf;color:#7b2e20">Not quite. Look back at the key ideas and try again.</div>`}});
+  drawer();
+}
+function go(k){if(!cur)return;const T=cur.s.length+1;if(k<0||k>=T)return;lesson(cur,k);const p=$(".pan");if(p&&innerWidth<940)p.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})}
+function replay(){if(!cur)return;const sg=$("#stage svg");if(sg)sg.outerHTML=diagram(cur,si)}
+
+function grad(){
+  cur=null;const d=nDone(),all=d===ALL.length,left=ALL.filter(l=>!st.done[l.id]);
+  const today=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  $("#app").innerHTML=`<div class="wrap grad">${all?`<div class="card cert"><span class="tag Check">Path complete</span><h1>AI Engineer Path</h1><p>completed by</p><div class="nm" id="gn">${esc(st.name||"Your name")}</div><p class="small" style="margin-top:12px">${ALL.length} lessons across Easy, Medium, Advanced and Capstone · ${esc(today)}</p><div class="fld"><input id="gname" placeholder="Type your name" value="${esc(st.name||"")}" aria-label="Your name"><button class="btn" id="gsave">Save name</button></div><p class="small">This card marks finishing the path. It is not an accredited certificate.</p></div>`
+  :`<div class="card cert" style="border-color:var(--line)"><h1>${d} of ${ALL.length} lessons done</h1><div class="bar" style="max-width:420px;margin:14px auto"><i style="width:${d/ALL.length*100}%"></i></div><p>Finish every lesson to unlock your completion card.</p><a class="btn p" href="#${left[0].id}">Next: ${esc(left[0].t)} →</a></div>`}
+  <h2 class="sh">Prove it: build these</h2><div class="proj"><div class="card"><b>A RAG assistant over real documents</b><p>Hybrid search, citations, a 50-question eval set and a recall@5 number in the README.</p></div><div class="card"><b>A tool-using agent with guardrails</b><p>Read-only tools by default, approval for risky actions, step and cost limits, and traces you can show.</p></div><div class="card"><b>An AI feature shipped at work</b><p>One real feature behind a flag, with monitoring and a before-and-after metric. The strongest line on any CV.</p></div></div></div>`;
+  const gs=$("#gsave");if(gs)gs.onclick=()=>{st.name=$("#gname").value.trim().slice(0,60);save();$("#gn").textContent=st.name||"Your name"};
+  drawer();
+}
+
+function route(){
+  const h=location.hash.slice(1),l=ALL.find(x=>x.id===h);
+  openD(false);
+  if(l)lesson(l,cur===l?si:0);else if(h==="graduate")grad();else home();
+  window.scrollTo(0,0);
+}
+
+function search(v){
+  const q=v.trim().toLowerCase();
+  const r=ALL.filter(l=>!q||[l.t,l.sub,l.lv.name,...l.learn,...l.s.map(s=>s[1])].join(" ").toLowerCase().includes(q)).slice(0,12);
+  $("#sres").innerHTML=r.length?r.map((l,i)=>`<a href="#${l.id}" class="${i===0?"hl":""}">${esc(l.t)}<small>${esc(l.lv.name)} · ${esc(l.sub)}</small></a>`).join(""):`<p class="small" style="padding:12px">No lessons match.</p>`;
+}
+const openS=v=>{$("#sm").classList.toggle("show",v);if(v){$("#sq").value="";search("");$("#sq").focus()}};
+
+$("#menu").onclick=()=>{if(wide())document.body.classList.toggle("nosb");else openD(true)};$("#cls").onclick=()=>{if(wide())document.body.classList.add("nosb");else openD(false)};$("#ov").onclick=()=>openD(false);
+$("#sbtn").onclick=()=>openS(true);
+$("#sm").onclick=e=>{if(e.target.id==="sm")openS(false)};
+$("#sres").onclick=e=>{if(e.target.closest("a"))openS(false)};
+$("#sq").oninput=e=>search(e.target.value);
+$("#sq").onkeydown=e=>{if(e.key==="Enter"){const a=$("#sres a");if(a){location.hash=a.getAttribute("href");openS(false)}}};
+$("#reset").onclick=()=>{const b=$("#reset");if(b.dataset.c){st={done:{},seen:{},quiz:{},last:null,name:""};save();b.textContent="Reset my progress";delete b.dataset.c;route()}else{b.dataset.c=1;b.textContent="Tap again to confirm reset"}};
+document.addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openS(!$("#sm").classList.contains("show"));return}
+  if(e.key==="Escape"){openS(false);openD(false);return}
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||$("#sm").classList.contains("show"))return;
+  if(e.key==="/"){e.preventDefault();openS(true)}
+  if(!cur)return;
+  if(e.key==="ArrowRight")go(si+1);else if(e.key==="ArrowLeft")go(si-1);else if(e.key.toLowerCase()==="r")replay();
+});
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
